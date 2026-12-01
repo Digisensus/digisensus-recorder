@@ -31,8 +31,12 @@ struct ArchiveCalendar: View {
         }
     }
 
-    private var weekdaySymbols: [String] {
-        let symbols = calendar.shortStandaloneWeekdaySymbols.map { String($0.prefix(2)) }
+    private var weekdaySymbols: [String] { Self.weekdaySymbols(in: calendar) }
+
+    static func weekdaySymbols(in calendar: Calendar) -> [String] {
+        let short = calendar.shortStandaloneWeekdaySymbols.map { $0.hasSuffix(".") ? String($0.dropLast()) : $0 }
+        let candidates = [calendar.veryShortStandaloneWeekdaySymbols, short.map { String($0.prefix(2)) }]
+        let symbols = candidates.first { Set($0).count == $0.count } ?? short
         return (0..<7).map { symbols[($0 + calendar.firstWeekday - 1) % 7] }
     }
 
