@@ -26,6 +26,7 @@ final class OnboardingFlow: ObservableObject {
     @Published var summaryService = ServiceDraft()
     @Published var autoRecord = true
     @Published var openAtLogin = true
+    @Published var signsInNow = false
     let signIn = SignInForm()
 
     var finish: () -> Void = {}
@@ -567,13 +568,15 @@ private struct AISetupStep: View {
                     .foregroundStyle(Palette.secondary)
             }
             HStack(spacing: 12) {
-                option(.account, title: AIService.digisensus.label, detail: "Free daily credit. Sign in with your email, no password.",
-                       tag: "RECOMMENDED", tagInk: Palette.you)
+                option(.account, title: AIService.digisensus.label, detail: accountOffer, tag: "RECOMMENDED", tagInk: Palette.you)
                 option(.own, title: AIService.own.label, detail: "A server on this Mac, or a cloud API with your key.",
                        tag: "FOR ADVANCED USERS", tagInk: Palette.tertiary)
+                    .frame(width: Self.plainOptionWidth)
                 option(.skip, title: String(localized: "Not now"), detail: "Just record. Everything stays on this Mac.",
                        tag: "NO AI", tagInk: Palette.tertiary)
+                    .frame(width: Self.plainOptionWidth)
             }
+            .fixedSize(horizontal: false, vertical: true)
             Group {
                 switch flow.aiChoice {
                 case .account: accountBox
@@ -588,6 +591,15 @@ private struct AISetupStep: View {
             .card()
         }
         .padding(.horizontal, 56)
+        .task { await account.loadTrialOffer() }
+    }
+
+    private static var plainOptionWidth: CGFloat { 184 }
+
+    private var accountOffer: LocalizedStringResource {
+        account.offersTrial
+            ? "Free: transcripts and summaries for up to 3 hours of calls a day, in 100 languages. Try your first 3 calls without signing up."
+            : "Free daily credit. Sign in with your email, no password."
     }
 
     private func option(_ choice: OnboardingFlow.AIChoice, title: String, detail: LocalizedStringResource,
@@ -619,67 +631,36 @@ private struct AISetupStep: View {
             .contentShape(RoundedRectangle(cornerRadius: 12))
         }
         .buttonStyle(.plain)
-        .frame(height: 118)
+        .frame(minHeight: 118, maxHeight: .infinity)
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     @ViewBuilder private var accountBox: some View {
-        switch account.state {
-        case .signedIn(let email):
-            HStack(spacing: 12) {
-                Image(systemName: "checkmark.circle.fill").font(.system(size: 22)).foregroundStyle(Palette.good)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text("Signed in as \(email)").font(.system(size: 14, weight: .semibold))
-                    Text("Transcripts and summaries use your free daily credit.")
-                        .font(.system(size: 13)).foregroundStyle(Palette.secondary)
-                }
-            }
-        case .waiting(let email, _):
-            HStack(alignment: .top, spacing: 12) {
-                ProgressView().controlSize(.small)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Check your inbox at \(email)").font(.system(size: 14, weight: .semibold))
-                    Text("Open the link on any device and confirm your email address. The app signs in by itself; you can continue meanwhile.")
-                        .font(.system(size: 13))
-                        .foregroundStyle(Palette.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                    HStack {
-                        Button("Resend") { account.resend(to: email) }
-                        Button("Use Another Email", action: account.cancel)
-                    }
-                    .controlSize(.small)
-                    .padding(.top, 4)
-                }
-            }
-        case .signedOut, .sending:
+        if account.offersTrial {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Your email").font(.system(size: 13, weight: .semibold))
-                HStack(spacing: 10) {
-                    TextField("Email", text: $form.email, prompt: Text("you@example.com"))
-                        .textFieldStyle(.roundedBorder)
-                        .controlSize(.large)
-                        .textContentType(.emailAddress)
-                        .autocorrectionDisabled()
-                        .onSubmit { form.send(to: account) }
-                    TextField("Invite code", text: $form.inviteCode, prompt: Text("Invite code (optional)"))
-                        .textFieldStyle(.roundedBorder)
-                        .controlSize(.large)
-                        .autocorrectionDisabled()
-                        .frame(width: 170)
-                    Button("Send Sign-in Link") { form.send(to: account) }
-                        .buttonStyle(StrongButtonStyle(fill: Palette.accent, ink: .white, height: 32))
-                        .disabled(!form.emailLooksValid || !form.acceptedTerms || account.state == .sending)
+                Picker(AIService.digisensus.label, selection: $flow.signsInNow) {
+                    Text("Try first, sign in later").tag(false)
+                    Text("Sign in now").tag(true)
                 }
-                Toggle(isOn: $form.acceptedTerms) {
-                    Text(LocalizedStringKey(termsAcceptance))
-                        .font(.system(size: 12))
-                        .foregroundStyle(Palette.secondary)
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .fixedSize()
+                if flow.signsInNow {
+                    EmailSignIn(account: account, form: form)
+                } else {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(TrialOffer.lead)
+                            .font(.system(size: 14, weight: .semibold))
+                            .fixedSize(horizontal: false, vertical: true)
+                        Text(TrialOffer.privacy)
+                            .font(.system(size: 12))
+                            .foregroundStyle(Palette.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
-                .toggleStyle(.checkbox)
-                Text(account.message ?? String(localized: "No password. Open the link on any device and the app signs in by itself."))
-                    .font(.system(size: 12))
-                    .foregroundStyle(Palette.tertiary)
             }
+        } else {
+            EmailSignIn(account: account, form: form, showsHeading: true)
         }
     }
 
@@ -712,14 +693,6 @@ private struct AISetupStep: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-    }
-
-    private var termsAcceptance: String {
-        let terms = DigisensusAccount.termsURL.absoluteString
-        guard form.hasInviteCode else { return String(format: String(localized: "I accept the [Terms of Service](%@)."), terms) }
-        let referral = (account.referralTermsURL ?? DigisensusAccount.defaultReferralTermsURL).absoluteString
-        return String(format: String(localized: "I accept the [Terms of Service](%1$@) and the [Referral Program Terms](%2$@)."),
-                      terms, referral)
     }
 
     private var connectionStatus: String {
@@ -781,6 +754,101 @@ private struct AISetupStep: View {
             }
         }
         .frame(maxHeight: .infinity)
+    }
+}
+
+struct EmailSignIn: View {
+    @ObservedObject var account: DigisensusAccount
+    @ObservedObject var form: SignInForm
+    var showsHeading = false
+    var isStacked = false
+
+    var body: some View {
+        switch account.state {
+        case .signedIn(let email):
+            HStack(spacing: 12) {
+                Image(systemName: "checkmark.circle.fill").font(.system(size: 22)).foregroundStyle(Palette.good)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Signed in as \(email)").font(.system(size: 14, weight: .semibold))
+                    Text("Transcripts and summaries use your free daily credit.")
+                        .font(.system(size: 13)).foregroundStyle(Palette.secondary)
+                }
+            }
+        case .waiting(let email, _):
+            HStack(alignment: .top, spacing: 12) {
+                ProgressView().controlSize(.small)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Check your inbox at \(email)").font(.system(size: 14, weight: .semibold))
+                    Text("Open the link on any device and confirm your email address. The app signs in by itself; you can continue meanwhile.")
+                        .font(.system(size: 13))
+                        .foregroundStyle(Palette.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    HStack {
+                        Button("Resend") { account.resend(to: email) }
+                        Button("Use Another Email", action: account.cancel)
+                    }
+                    .controlSize(.small)
+                    .padding(.top, 4)
+                }
+            }
+        case .signedOut, .sending:
+            VStack(alignment: .leading, spacing: 12) {
+                if showsHeading { Text("Your email").font(.system(size: 13, weight: .semibold)) }
+                if isStacked {
+                    emailField
+                    HStack(spacing: 10) {
+                        inviteCodeField
+                        sendButton
+                    }
+                } else {
+                    HStack(spacing: 10) {
+                        emailField
+                        inviteCodeField.frame(width: 170)
+                        sendButton
+                    }
+                }
+                Toggle(isOn: $form.acceptedTerms) {
+                    Text(LocalizedStringKey(termsAcceptance))
+                        .font(.system(size: 12))
+                        .foregroundStyle(Palette.secondary)
+                }
+                .toggleStyle(.checkbox)
+                Text(account.message ?? String(localized: "No password. Open the link on any device and the app signs in by itself."))
+                    .font(.system(size: 12))
+                    .foregroundStyle(Palette.tertiary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    private var emailField: some View {
+        TextField("Email", text: $form.email, prompt: Text("you@example.com"))
+            .textFieldStyle(.roundedBorder)
+            .controlSize(.large)
+            .textContentType(.emailAddress)
+            .autocorrectionDisabled()
+            .onSubmit { form.send(to: account) }
+    }
+
+    private var inviteCodeField: some View {
+        TextField("Invite code", text: $form.inviteCode, prompt: Text("Invite code (optional)"))
+            .textFieldStyle(.roundedBorder)
+            .controlSize(.large)
+            .autocorrectionDisabled()
+    }
+
+    private var sendButton: some View {
+        Button("Send Sign-in Link") { form.send(to: account) }
+            .buttonStyle(StrongButtonStyle(fill: Palette.accent, ink: .white, height: 32))
+            .disabled(!form.emailLooksValid || !form.acceptedTerms || account.state == .sending)
+    }
+
+    private var termsAcceptance: String {
+        let terms = DigisensusAccount.termsURL.absoluteString
+        guard form.hasInviteCode else { return String(format: String(localized: "I accept the [Terms of Service](%@)."), terms) }
+        let referral = (account.referralTermsURL ?? DigisensusAccount.defaultReferralTermsURL).absoluteString
+        return String(format: String(localized: "I accept the [Terms of Service](%1$@) and the [Referral Program Terms](%2$@)."),
+                      terms, referral)
     }
 }
 

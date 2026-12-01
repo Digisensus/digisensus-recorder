@@ -193,7 +193,19 @@ private struct AISettings: View {
 
             switch library.aiService {
             case .digisensus:
-                Section("Digisensus account") { DigisensusAccountRows(account: account, form: form) }
+                Section("Digisensus account") {
+                    if let trial = library.trialStatus {
+                        LabeledContent {
+                            if trial.isOffer {
+                                Button("Try 3 Calls Free") { library.trialPrompt = TrialPrompt() }
+                            }
+                        } label: {
+                            Text(trial.title)
+                            Text(trial.detail)
+                        }
+                    }
+                    DigisensusAccountRows(account: account, form: form)
+                }
                 if account.isSignedIn {
                     Section("Invite friends") { InviteRows(account: account, form: form) }
                 }
@@ -702,23 +714,6 @@ struct PopUpMenu: NSViewRepresentable {
         @objc func picked(_ sender: NSPopUpButton) {
             if let id = sender.selectedItem?.representedObject as? String { choose(id) }
         }
-    }
-}
-
-enum Languages {
-    struct Choice {
-        let code: String
-        let name: String
-    }
-
-    private static let codes = ["en", "lt", "lv", "et", "pl", "de", "fr", "es", "it", "nl", "sv", "fi", "uk", "ru"]
-
-    static func choices(including current: String) -> [Choice] {
-        var list = codes
-        if !current.isEmpty, !list.contains(current) { list.append(current) }
-        let named = list.map { Choice(code: $0, name: Locale.current.localizedString(forLanguageCode: $0)?.capitalized ?? $0) }
-            .sorted { $0.name < $1.name }
-        return [Choice(code: "", name: String(localized: "Detect automatically"))] + named
     }
 }
 

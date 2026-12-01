@@ -27,9 +27,11 @@ enum SummaryError: LocalizedError {
     case emptyAnswer
     case cutOff
     case declined
+    case trialEnded(String)
 
     var errorDescription: String? {
         switch self {
+        case .trialEnded(let detail): return detail
         case .badServerURL: return String(localized: "The summary server address isn't a valid URL.")
         case .server(let code, let detail) where AIProvider.explainsRefusal(status: code): return detail
         case .server(let code, let detail): return String(localized: "The summary server answered \(code): \(detail)")
@@ -181,8 +183,9 @@ struct SummaryClient {
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
         guard status == 200 else {
-            let detail = (json?["error"] as? [String: Any])?["message"] as? String
-                ?? String(decoding: data.prefix(300), as: UTF8.self)
+            let error = json?["error"] as? [String: Any]
+            let detail = error?["message"] as? String ?? String(decoding: data.prefix(300), as: UTF8.self)
+            if settings.provider.endsTrial(status: status, error: error) { throw SummaryError.trialEnded(detail) }
             AppVersion.noteRefusal(status: status)
             throw SummaryError.server(status, detail)
         }

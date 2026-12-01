@@ -8,6 +8,7 @@ final class BannerPresenter {
         let tint: Color
         let title: String
         let detail: String
+        var detailLines = 1
         var button: String? = nil
         var action: () -> Void = {}
     }
@@ -97,8 +98,9 @@ private struct BannerView: View {
                 Text(banner.detail)
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                    .lineLimit(1)
+                    .lineLimit(banner.detailLines)
                     .truncationMode(.middle)
+                    .fixedSize(horizontal: false, vertical: banner.detailLines > 1)
             }
             Spacer(minLength: 8)
             if let title = banner.button {

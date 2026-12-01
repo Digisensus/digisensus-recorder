@@ -76,6 +76,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         messages.showBanner = { [weak self] message in self?.showMessageBanner(message) }
         if snapshotFolder == nil {
             messages.start()
+            watchFreeCalls()
         }
 
         applyDockPreference()
@@ -109,6 +110,67 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             .store(in: &observers)
     }
 
+    private func watchFreeCalls() {
+        let library = model.library
+        let account = library.account
+        Task { await account.checkTrial() }
+        account.$trialIsOffered.map { _ in () }
+            .merge(with: account.$trial.map { _ in () }, model.$isRecording.map { _ in () })
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] in self?.promptForFreeCalls() }
+            .store(in: &observers)
+        model.$lastSaved.compactMap { $0 }
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] file in self?.promptForFreeCalls(saved: file) }
+            .store(in: &observers)
+        library.$lastTranscribedWithAccount.compactMap { $0 }
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in self?.suggestInviting() }
+            .store(in: &observers)
+        library.$trialPrompt.compactMap { $0 }.filter { !$0.isAutomatic }
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in self?.showFreeCallsPrompt() }
+            .store(in: &observers)
+    }
+
+    private func showFreeCallsPrompt() {
+        if onboardingWindow?.isVisible != true { openMainWindow() }
+    }
+
+    private func promptForFreeCalls(saved file: URL? = nil) {
+        let library = model.library
+        let account = library.account
+        let isOnboarding = onboardingWindow?.isVisible == true || !UserDefaults.standard.bool(forKey: OnboardingFlow.doneKey)
+        if TrialOffer.endIsDue(ended: account.trialHasEnded, isRecording: model.isRecording, isOnboarding: isOnboarding) {
+            if library.trialPrompt == nil { library.trialPrompt = TrialPrompt(isAutomatic: true) }
+            return
+        }
+        guard TrialOffer.isDue(offered: account.offersTrial, callsWaiting: library.callsWaitingForTranscript,
+                               isRecording: model.isRecording, isOnboarding: isOnboarding) else { return }
+        let saved = file.flatMap { library.recording(fileName: $0.lastPathComponent) }
+            .flatMap { $0.lacksTranscript && !library.transcribing.contains($0.rowID) ? $0.id : nil }
+        if library.trialPrompt == nil {
+            library.trialPrompt = TrialPrompt(recordingID: saved, isAutomatic: true)
+        } else if library.trialPrompt?.isAutomatic == true, let saved {
+            library.trialPrompt?.recordingID = saved
+        }
+    }
+
+    private func suggestInviting() {
+        let account = model.library.account
+        guard InvitePrompt.isDue(signedIn: account.isSignedIn) else { return }
+        let banner = banner
+        let openInvites: () -> Void = { [weak self] in self?.openSettings(.ai) }
+        Task {
+            await account.refreshReferral()
+            guard InvitePrompt.isDue(signedIn: account.isSignedIn, invitesAreOpen: account.invitesAreOpen) else { return }
+            InvitePrompt.markShown()
+            banner.show(.init(symbol: "gift.fill", tint: .blue, title: String(localized: "Like the transcript?"),
+                              detail: String(localized: "Invite a friend: you both get free credit."), detailLines: 2,
+                              button: String(localized: "Invite"), action: openInvites), for: 12)
+        }
+    }
+
     private func showStartedBanner() {
         let model = model
         banner.show(.init(symbol: "record.circle.fill", tint: .red, title: String(localized: "Recording started"),
@@ -117,13 +179,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func showSavedBanner(_ file: URL) {
+        let offersFreeCalls = model.library.trialStatus?.isOffer == true
         banner.show(.init(symbol: "checkmark.circle.fill", tint: .green, title: String(localized: "Recording saved"),
-                          detail: file.lastPathComponent, button: String(localized: "View"), action: { [weak self] in
+                          detail: file.lastPathComponent,
+                          button: offersFreeCalls ? String(localized: "Transcribe Free") : String(localized: "View"), action: { [weak self] in
             guard let self else { return }
             let library = model.library
             if let id = library.recordings.first(where: { $0.fileName == file.lastPathComponent })?.id
                 ?? library.recordings.first?.id {
                 openCall(id)
+                if offersFreeCalls, library.trialStatus?.isOffer == true { library.trialPrompt = TrialPrompt(recordingID: id) }
             } else {
                 openMainWindow()
             }
@@ -226,6 +291,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         OnboardingSetup.apply(flow, to: model)
         onboardingWindow?.close()
         openMainWindow()
+        promptForFreeCalls()
     }
 
     private static let ownSpace: NSWindow.CollectionBehavior = [.fullScreenPrimary, .managed]

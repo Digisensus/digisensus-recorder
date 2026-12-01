@@ -30,9 +30,11 @@ enum TranscriptionError: LocalizedError {
     case server(Int, String)
     case unreadableResponse
     case unsplittable(String)
+    case trialEnded(String)
 
     var errorDescription: String? {
         switch self {
+        case .trialEnded(let detail): return detail
         case .badServerURL: return String(localized: "The transcription server address isn't a valid URL.")
         case .server(let code, let detail) where AIProvider.explainsRefusal(status: code): return detail
         case .server(let code, let detail): return String(localized: "The transcription server answered \(code): \(detail)")
@@ -107,8 +109,9 @@ struct TranscriptionClient {
             let retry = (response as? HTTPURLResponse)?.value(forHTTPHeaderField: "Retry-After").flatMap(Double.init)
             return .running(waitHint: retry ?? 15)
         default:
-            let detail = (json?["error"] as? [String: Any])?["message"] as? String
-                ?? String(decoding: data.prefix(300), as: UTF8.self)
+            let error = json?["error"] as? [String: Any]
+            let detail = error?["message"] as? String ?? String(decoding: data.prefix(300), as: UTF8.self)
+            if settings.provider.endsTrial(status: status, error: error) { throw TranscriptionError.trialEnded(detail) }
             AppVersion.noteRefusal(status: status)
             throw TranscriptionError.server(status, detail)
         }
@@ -186,9 +189,9 @@ struct TranscriptionClient {
         let (data, response) = try await session.upload(for: request, fromFile: body)
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         guard status == 200 || status == 202 else {
-            let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
-            let detail = (json?["error"] as? [String: Any])?["message"] as? String
-                ?? String(decoding: data.prefix(300), as: UTF8.self)
+            let error = ((try? JSONSerialization.jsonObject(with: data)) as? [String: Any])?["error"] as? [String: Any]
+            let detail = error?["message"] as? String ?? String(decoding: data.prefix(300), as: UTF8.self)
+            if settings.provider.endsTrial(status: status, error: error) { throw TranscriptionError.trialEnded(detail) }
             AppVersion.noteRefusal(status: status)
             throw TranscriptionError.server(status, detail)
         }

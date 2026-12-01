@@ -7,6 +7,10 @@ enum AIProvider: String {
     static func explainsRefusal(status: Int) -> Bool {
         [401, 402, 403, 426, 429].contains(status)
     }
+
+    func endsTrial(status: Int, error: [String: Any]?) -> Bool {
+        self == .digisensus && status == 402 && error?["code"] as? String == "trial_ended"
+    }
 }
 
 extension URLRequest {
@@ -33,6 +37,33 @@ final class DigisensusAccount: ObservableObject {
         case sending
         case waiting(email: String, expires: Date)
         case signedIn(email: String)
+    }
+
+    struct Trial: Equatable {
+        var calls: Int
+        var callsUsed = 0
+        var audioSeconds: Double
+        var audioSecondsUsed = 0.0
+        var ended = false
+
+        var hasEnded: Bool { ended || callsUsed >= calls || audioSecondsUsed >= audioSeconds }
+        var callsLeft: Int { hasEnded ? 0 : calls - callsUsed }
+
+        var json: [String: Any] {
+            ["calls": calls, "calls_used": callsUsed, "audio_seconds": audioSeconds,
+             "audio_seconds_used": audioSecondsUsed, "ended": ended]
+        }
+    }
+
+    enum TrialStart: Equatable {
+        case started
+        case refused(String)
+        case failed(String)
+    }
+
+    struct TokenStore: Sendable {
+        var read: @Sendable () -> String?
+        var write: @Sendable (String?) -> Void
     }
 
     struct Balance: Equatable {
@@ -75,18 +106,41 @@ final class DigisensusAccount: ObservableObject {
     private var pendingInviteCode = ""
     @Published private(set) var message: String?
     @Published private(set) var models: [String: [String]] = [:]
+    @Published private(set) var trial: Trial?
+    @Published private(set) var trialIsOffered = false
 
     private static let tokenAccount = server == publicServer
         ? "digisensus-device-token" : "digisensus-device-token.\(server.host ?? "")-\(server.port ?? 0)"
     private static let emailKey = "digisensusEmail"
+    private static let trialKey = "digisensusTrial"
+    private static let trialCallChosenKey = "digisensusTrialCallChosen"
+    private static let trialClosedKey = "digisensusTrialClosed"
+    private static var deviceName: String { Host.current().localizedName ?? "Mac" }
+    private let session: URLSession
+    private let defaults: UserDefaults
+    private let tokens: TokenStore
     private var token: String?
     private var pollTask: Task<Void, Never>?
+    private var offeredTrial = Trial(calls: 3, audioSeconds: 10800)
+    private var trialOfferIsKnown = false
 
-    init() {
-        token = Keychain.string(Self.tokenAccount)
-        if token != nil, let email = UserDefaults.standard.string(forKey: Self.emailKey) {
+    private static var keychain: TokenStore {
+        let account = tokenAccount
+        return TokenStore(read: { Keychain.string(account) }, write: { Keychain.set($0, for: account) })
+    }
+
+    init(session: URLSession = .app, defaults: UserDefaults = .standard, tokens: TokenStore? = nil) {
+        let tokens = tokens ?? Self.keychain
+        self.session = session
+        self.defaults = defaults
+        self.tokens = tokens
+        token = tokens.read()
+        if token != nil, let email = defaults.string(forKey: Self.emailKey) {
             state = .signedIn(email: email)
+            defaults.set(true, forKey: Self.trialClosedKey)
             Task { await refresh() }
+        } else if let stored = Trial(json: defaults.dictionary(forKey: Self.trialKey)), token != nil || stored.hasEnded {
+            trial = stored
         }
     }
 
@@ -95,7 +149,109 @@ final class DigisensusAccount: ObservableObject {
         return false
     }
 
-    var deviceToken: String? { isSignedIn ? token : nil }
+    var deviceToken: String? { isSignedIn || trial != nil ? token : nil }
+
+    private var accountToken: String? { isSignedIn ? token : nil }
+
+    var trialIsRunning: Bool { !isSignedIn && trial?.hasEnded == false }
+
+    var trialHasEnded: Bool { !isSignedIn && trial?.hasEnded == true }
+
+    var trialCallsLeft: Int { isSignedIn ? 0 : trial?.callsLeft ?? 0 }
+
+    var offersTrial: Bool {
+        trialIsOffered && trial == nil && !isSignedIn && !defaults.bool(forKey: Self.trialClosedKey)
+    }
+
+    var transcribesNewCallsByItself: Bool {
+        isSignedIn || trialIsRunning && defaults.bool(forKey: Self.trialCallChosenKey)
+    }
+
+    func noteTrialCallChosen() {
+        if trialIsRunning { defaults.set(true, forKey: Self.trialCallChosenKey) }
+    }
+
+    func checkTrial() async {
+        if trial != nil, !isSignedIn {
+            await refresh()
+        } else {
+            await loadTrialOffer()
+        }
+    }
+
+    func loadTrialOffer() async {
+        guard !trialOfferIsKnown, trial == nil, !isSignedIn, !defaults.bool(forKey: Self.trialClosedKey) else { return }
+        guard let config = try? await call("GET", "v1/auth/config", namesDevice: false), config.status == 200 else { return }
+        readConfig(config.json)
+    }
+
+    func startTrial() async -> TrialStart {
+        do {
+            var reply = try await requestTrial()
+            if reply.status == 409, reply.code == "tos_outdated" { reply = try await requestTrial() }
+            if reply.status == 201, let token = reply.json["api_token"] as? String, let started = Trial(json: reply.json["trial"]) {
+                self.token = token
+                tokens.write(token)
+                defaults.removeObject(forKey: Self.trialCallChosenKey)
+                keep(started)
+                Log.write("started the free calls")
+                await refresh()
+                return .started
+            }
+            let message = reply.message ?? AccountError.unexpected.localizedDescription
+            switch reply.code {
+            case "trial_used":
+                var used = offeredTrial
+                used.ended = true
+                keep(used)
+            case "has_account":
+                defaults.set(true, forKey: Self.trialClosedKey)
+                trialIsOffered = false
+            case "trial_unavailable":
+                trialIsOffered = false
+            case "too_many_requests", "device_required":
+                break
+            default:
+                return .failed(message)
+            }
+            return .refused(message)
+        } catch {
+            return .failed(error.localizedDescription)
+        }
+    }
+
+    func endTrial() {
+        guard var current = trial, !isSignedIn, !current.ended else { return }
+        current.ended = true
+        keep(current)
+        Log.write("the free calls are used up")
+    }
+
+    private func requestTrial() async throws -> Reply {
+        let config = try await call("GET", "v1/auth/config")
+        guard let terms = config.json["tos_version"] as? String else { throw AccountError.unexpected }
+        readConfig(config.json)
+        return try await call("POST", "v1/trial", body: ["tos_version": terms, "device_name": Self.deviceName])
+    }
+
+    private func keep(_ trial: Trial) {
+        self.trial = trial
+        defaults.set(trial.json, forKey: Self.trialKey)
+    }
+
+    private func forgetTrial() {
+        trial = nil
+        defaults.removeObject(forKey: Self.trialKey)
+        defaults.removeObject(forKey: Self.trialCallChosenKey)
+    }
+
+    private func readConfig(_ json: [String: Any]) {
+        readReferralConfig(json)
+        let offer = json["trial"] as? [String: Any]
+        trialIsOffered = offer?["available"] as? Bool ?? false
+        offeredTrial = Trial(json: offer) ?? offeredTrial
+        trialOfferIsKnown = true
+    }
 
     var spendingBlock: String? {
         guard let balance, !balance.canSpend else { return nil }
@@ -120,10 +276,8 @@ final class DigisensusAccount: ObservableObject {
             do {
                 let config = try await call("GET", "v1/auth/config")
                 guard let terms = config.json["tos_version"] as? String else { throw AccountError.unexpected }
-                readReferralConfig(config.json)
-                var body: [String: Any] = [
-                    "email": email, "tos_version": terms, "device_name": Host.current().localizedName ?? "Mac",
-                ]
+                readConfig(config.json)
+                var body: [String: Any] = ["email": email, "tos_version": terms, "device_name": Self.deviceName]
                 if !code.isEmpty {
                     body["referral_code"] = code
                     body["referral_terms_version"] = referralTermsVersion ?? ""
@@ -174,8 +328,10 @@ final class DigisensusAccount: ObservableObject {
                 guard let token = reply.json["api_token"] as? String else { throw AccountError.unexpected }
                 let email = reply.json["email"] as? String ?? email
                 self.token = token
-                Keychain.set(token, for: Self.tokenAccount)
-                UserDefaults.standard.set(email, forKey: Self.emailKey)
+                tokens.write(token)
+                defaults.set(email, forKey: Self.emailKey)
+                defaults.set(true, forKey: Self.trialClosedKey)
+                forgetTrial()
                 state = .signedIn(email: email)
                 Log.write("signed in to Digisensus")
                 switch reply.json["referral"] as? String {
@@ -199,26 +355,34 @@ final class DigisensusAccount: ObservableObject {
         guard let token = deviceToken else { return }
         do {
             let account = try await call("GET", "v1/account", bearer: token)
+            guard self.token == token else { return }
             if account.status == 401 || account.status == 403 {
+                guard isSignedIn else { return trialTokenWasRefused() }
                 forgetToken()
                 message = account.message ?? String(localized: "You were signed out. Sign in again.")
                 return
             }
             guard account.status == 200 else { return }
             let j = account.json
-            func amount(_ name: String) -> Double { j["\(name)_d"] as? Double ?? 0 }
-            balance = Balance(
-                free: amount("free"),
-                dailyFree: amount("daily_free"),
-                resetsAt: (j["resets_at"] as? String).flatMap(Self.parseDate),
-                referral: amount("referral"),
-                referralLots: Self.lots(j["referral_lots"]),
-                canSpend: !((j["tier"] as? String) ?? "").isEmpty)
-            if let email = j["email"] as? String, case .signedIn(let current) = state, current != email {
-                state = .signedIn(email: email)
+            if isSignedIn {
+                func amount(_ name: String) -> Double { j["\(name)_d"] as? Double ?? 0 }
+                balance = Balance(
+                    free: amount("free"),
+                    dailyFree: amount("daily_free"),
+                    resetsAt: (j["resets_at"] as? String).flatMap(Self.parseDate),
+                    referral: amount("referral"),
+                    referralLots: Self.lots(j["referral_lots"]),
+                    canSpend: !((j["tier"] as? String) ?? "").isEmpty)
+                if let email = j["email"] as? String, case .signedIn(let current) = state, current != email {
+                    state = .signedIn(email: email)
+                }
+            } else if var current = Trial(json: j["trial"]) {
+                current.ended = current.ended || trial?.ended == true
+                if current != trial { keep(current) }
             }
 
             let list = try await call("GET", "v1/models", bearer: token)
+            guard self.token == token else { return }
             var byKind: [String: [String]] = [:]
             for model in list.json["data"] as? [[String: Any]] ?? [] {
                 if let id = model["id"] as? String, let kind = model["kind"] as? String {
@@ -231,15 +395,27 @@ final class DigisensusAccount: ObservableObject {
         }
     }
 
+    private func trialTokenWasRefused() {
+        token = nil
+        tokens.write(nil)
+        models = [:]
+        endTrial()
+    }
+
     func refreshReferral() async {
-        guard let token = deviceToken else { return }
+        guard let token = accountToken else { return }
         guard let reply = try? await call("GET", "v1/referral", bearer: token), reply.status == 200,
-              deviceToken == token else { return }
+              accountToken == token else { return }
         referral = Self.referral(from: reply.json)
     }
 
+    var invitesAreOpen: Bool {
+        guard isSignedIn, let referral else { return false }
+        return referral.reward > 0 && referral.maxPerYear > 0
+    }
+
     func agreeToReferralTerms() {
-        guard let token = deviceToken else { return }
+        guard let token = accountToken else { return }
         Task {
             do {
                 let version: String
@@ -260,7 +436,7 @@ final class DigisensusAccount: ObservableObject {
                 guard reply.status == 200 else {
                     throw AccountError.server(reply.message ?? String(localized: "Couldn't get an invite link (\(reply.status))."))
                 }
-                guard deviceToken == token else { return }
+                guard accountToken == token else { return }
                 referral = Self.referral(from: reply.json)
             } catch {
                 message = error.localizedDescription
@@ -304,14 +480,13 @@ final class DigisensusAccount: ObservableObject {
     }
 
     func signOut() {
-        if let token {
-            Task { _ = try? await call("DELETE", "v1/auth/token", bearer: token) }
-        }
+        guard let token = accountToken else { return }
+        Task { _ = try? await call("DELETE", "v1/auth/token", bearer: token) }
         forgetToken()
     }
 
     func deleteAccount() {
-        guard let token = deviceToken else { return }
+        guard let token = accountToken else { return }
         Task {
             do {
                 let reply = try await call("DELETE", "v1/account", bearer: token)
@@ -329,8 +504,8 @@ final class DigisensusAccount: ObservableObject {
 
     private func forgetToken() {
         token = nil
-        Keychain.set(nil, for: Self.tokenAccount)
-        UserDefaults.standard.removeObject(forKey: Self.emailKey)
+        tokens.write(nil)
+        defaults.removeObject(forKey: Self.emailKey)
         balance = nil
         models = [:]
         referral = nil
@@ -342,6 +517,7 @@ final class DigisensusAccount: ObservableObject {
         var status: Int
         var json: [String: Any]
         var message: String? { (json["error"] as? [String: Any])?["message"] as? String }
+        var code: String? { (json["error"] as? [String: Any])?["code"] as? String }
     }
 
     private enum AccountError: LocalizedError {
@@ -355,16 +531,17 @@ final class DigisensusAccount: ObservableObject {
         }
     }
 
-    private func call(_ method: String, _ path: String, bearer: String? = nil, body: [String: Any]? = nil) async throws -> Reply {
+    private func call(_ method: String, _ path: String, bearer: String? = nil, body: [String: Any]? = nil,
+                      namesDevice: Bool = true) async throws -> Reply {
         var request = URLRequest(url: Self.server.appendingPathComponent(path), timeoutInterval: 20)
         request.httpMethod = method
         if let bearer { request.setValue("Bearer \(bearer)", forHTTPHeaderField: "Authorization") }
-        AppVersion.tag(&request)
+        AppVersion.tag(&request, withDevice: namesDevice)
         if let body {
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")
             request.httpBody = try JSONSerialization.data(withJSONObject: body)
         }
-        let (data, response) = try await URLSession.app.data(for: request)
+        let (data, response) = try await session.data(for: request)
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
         return Reply(status: status, json: json)
@@ -376,5 +553,17 @@ final class DigisensusAccount: ObservableObject {
         if let date = formatter.date(from: string) { return date }
         formatter.formatOptions = [.withInternetDateTime]
         return formatter.date(from: string)
+    }
+}
+
+extension DigisensusAccount.Trial {
+    init?(json: Any?) {
+        guard let json = json as? [String: Any], let calls = json["calls"] as? NSNumber,
+              let audioSeconds = json["audio_seconds"] as? NSNumber else { return nil }
+        self.init(calls: calls.intValue,
+                  callsUsed: (json["calls_used"] as? NSNumber)?.intValue ?? 0,
+                  audioSeconds: audioSeconds.doubleValue,
+                  audioSecondsUsed: (json["audio_seconds_used"] as? NSNumber)?.doubleValue ?? 0,
+                  ended: json["ended"] as? Bool ?? false)
     }
 }

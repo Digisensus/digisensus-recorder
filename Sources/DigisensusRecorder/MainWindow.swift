@@ -66,7 +66,9 @@ struct MainView: View {
         .sheet(isPresented: $navigation.offeringLanguage, onDismiss: { LanguageOffer.markMade() }) {
             LanguageOfferSheet(model: model)
         }
+        .modifier(TrialPromptSheet(library: library, navigation: navigation))
         .frame(minWidth: 1040, minHeight: 640)
+        .task { await library.account.loadTrialOffer() }
         .onAppear {
             library.syncFolder()
             model.refreshDevices()
@@ -195,7 +197,8 @@ private struct Sidebar: View {
 
             Divider()
             AccountFooter(library: library, account: account, navigation: navigation)
-                .frame(height: 52)
+                .padding(.vertical, 8)
+                .frame(minHeight: 52)
                 .padding(.horizontal, 14)
         }
     }
@@ -392,7 +395,11 @@ private struct AccountFooter: View {
     var body: some View {
         HStack(spacing: 10) {
             Button {
-                navigation.openSettings(.ai)
+                if library.trialStatus?.opensPrompt == true {
+                    library.trialPrompt = TrialPrompt()
+                } else {
+                    navigation.openSettings(.ai)
+                }
             } label: {
                 HStack(spacing: 10) {
                     badge
@@ -402,7 +409,7 @@ private struct AccountFooter: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .help("Transcription & AI settings")
+            .help(library.trialStatus?.detail ?? String(localized: "Transcription & AI settings"))
 
             Button {
                 navigation.openSettings(.general)
@@ -437,6 +444,20 @@ private struct AccountFooter: View {
     }
 
     @ViewBuilder private var status: some View {
+        if let trial = library.trialStatus {
+            Group {
+                Text(trial.title).font(.system(size: 12, weight: .semibold))
+                Text(trial.detail).font(.system(size: 11)).foregroundStyle(Palette.you)
+            }
+            .lineLimit(2)
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
+        } else {
+            serviceStatus
+        }
+    }
+
+    @ViewBuilder private var serviceStatus: some View {
         switch library.aiService {
         case .digisensus:
             if account.isSignedIn, let balance = account.balance {

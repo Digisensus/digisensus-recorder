@@ -275,7 +275,8 @@ struct CallDetail: View {
             .card(radius: 14)
         default:
             let hasTranscript = recording.transcriptStatus == .done
-            let isOff = library.aiService == .off
+            let offersFree = !hasTranscript && library.offersFreeTranscript
+            let isOff = library.aiService == .off && !offersFree
             VStack(alignment: .leading, spacing: 10) {
                 HStack(spacing: 16) {
                     Image(systemName: "sparkle")
@@ -292,8 +293,10 @@ struct CallDetail: View {
                             .foregroundStyle(Palette.secondary)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    Button(isOff ? "Set Up…" : hasTranscript ? "Summarize" : "Transcribe & Summarize") {
-                        if isOff {
+                    Button(offersFree ? "Transcribe Free" : isOff ? "Set Up…" : hasTranscript ? "Summarize" : "Transcribe & Summarize") {
+                        if offersFree {
+                            library.trialPrompt = TrialPrompt(recordingID: recording.id)
+                        } else if isOff {
                             navigation.openSettings(.ai)
                         } else if hasTranscript {
                             library.summarize(recording)
@@ -689,7 +692,8 @@ struct LiveRecordingView: View {
     private var footnote: LocalizedStringResource {
         switch library.aiService {
         case .off: return "Audio only. Turn on transcripts in Settings › Transcription & AI."
-        case _ where library.autoProcess: return "Transcript, summary and tags are added automatically after you stop."
+        case _ where library.autoProcess && library.transcribesNewCallsByItself:
+            return "Transcript, summary and tags are added automatically after you stop."
         default: return "Transcribe it from the call once you stop."
         }
     }

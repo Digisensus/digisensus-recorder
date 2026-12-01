@@ -1,5 +1,6 @@
 import AppKit
 import AVFoundation
+import Combine
 import GRDB
 
 @MainActor
@@ -11,6 +12,7 @@ final class LibraryStore: ObservableObject {
     @Published private(set) var searchHits: [TranscriptSearchHit] = []
     @Published var selection: Int64?
     @Published var pendingDeletion: Recording?
+    @Published var trialPrompt: TrialPrompt?
 
     enum ListMode { case day, all }
     @Published var listMode = ListMode.day
@@ -172,7 +174,28 @@ final class LibraryStore: ObservableObject {
     @Published private(set) var summaryErrors: [Int64: String] = [:]
     @Published private(set) var summaryConnectionStatus: String?
 
+    @Published private(set) var lastTranscribedWithAccount: Int64?
+
     let account = DigisensusAccount()
+    private var accountChanges: AnyCancellable?
+
+    var callsWaitingForTranscript: Int {
+        recordings.filter { $0.lacksTranscript && !transcribing.contains($0.rowID) }.count
+    }
+
+    var trialStatus: TrialStatus? {
+        TrialStatus(service: aiService, signedIn: account.isSignedIn, trial: account.trial, offered: account.offersTrial,
+                    callsWaiting: callsWaitingForTranscript)
+    }
+
+    var offersFreeTranscript: Bool {
+        guard let status = trialStatus else { return false }
+        return status.opensPrompt
+    }
+
+    func useDigisensus() {
+        if aiService != .digisensus { aiService = .digisensus }
+    }
 
     let folder: URL
     private let database: AppDatabase
@@ -181,6 +204,7 @@ final class LibraryStore: ObservableObject {
     init(folder: URL, database: AppDatabase = .shared) {
         self.folder = folder
         self.database = database
+        accountChanges = account.objectWillChange.sink { [weak self] in self?.objectWillChange.send() }
         observation = database.recordingsObservation().start(
             in: database.writer, scheduling: .immediate,
             onError: { Log.write("recordings observation failed: \($0)") },
@@ -250,7 +274,7 @@ final class LibraryStore: ObservableObject {
         }
         do {
             try database.setFile(sizeBytes: Self.size(of: file), duration: duration, recordingID: id)
-            if autoTranscribe, aiService != .off, transcriptionSettings() != nil,
+            if autoTranscribe, aiService != .off, transcribesNewCallsByItself, transcriptionSettings() != nil,
                let saved = try database.recording(id: id) {
                 transcribe(saved)
             }
@@ -264,10 +288,23 @@ final class LibraryStore: ObservableObject {
         try? database.deleteRecording(id: id)
     }
 
+    var transcribesNewCallsByItself: Bool {
+        transcription.provider != .digisensus || account.transcribesNewCallsByItself
+    }
+
+    private var freeCallsNeedAnAnswer: Bool {
+        transcription.provider == .digisensus && (account.trialHasEnded || account.offersTrial)
+    }
+
     func transcribe(_ recording: Recording, summarizeAfter: Bool? = nil) {
         guard let id = recording.id, !transcribing.contains(id), processing[id] == nil else { return }
         guard aiService != .off else {
             transcriptionErrors[id] = Self.aiIsOff
+            return
+        }
+        guard !freeCallsNeedAnAnswer else {
+            transcriptionErrors[id] = nil
+            trialPrompt = TrialPrompt(recordingID: id)
             return
         }
         guard let settings = transcriptionSettings() else {
@@ -278,6 +315,7 @@ final class LibraryStore: ObservableObject {
             transcriptionErrors[id] = block
             return
         }
+        if settings.provider == .digisensus { account.noteTrialCallChosen() }
         transcribing.insert(id)
         transcriptionErrors[id] = nil
         try? database.setTranscriptStatus(.pending, recordingID: id)
@@ -378,7 +416,11 @@ final class LibraryStore: ObservableObject {
     }
 
     private func finishTranscription(_ id: Int64, recording: Recording, settings: TranscriptionSettings, error: Error?) {
-        if let error {
+        if let error, case TranscriptionError.trialEnded = error {
+            try? database.setTranscriptStatus(recording.transcriptStatus == .done ? .done : .none, recordingID: id)
+            transcriptionErrors[id] = nil
+            freeCallsRanOut(at: id)
+        } else if let error {
             try? database.setTranscriptStatus(.failed, recordingID: id)
             let message: String
             if case TranscriptionError.server(200, let detail) = error { message = detail } else { message = error.localizedDescription }
@@ -386,11 +428,17 @@ final class LibraryStore: ObservableObject {
             Log.write("transcription of \(recording.fileName) failed: \(Log.describe(error))")
         } else {
             transcriptionErrors[id] = nil
+            if settings.provider == .digisensus, account.isSignedIn { lastTranscribedWithAccount = id }
         }
         transcribing.remove(id)
         transcriptionJobs[id] = nil
         transcriptRevision += 1
         if settings.provider == .digisensus { Task { await account.refresh() } }
+    }
+
+    private func freeCallsRanOut(at id: Int64) {
+        account.endTrial()
+        if trialPrompt == nil { trialPrompt = TrialPrompt(recordingID: id, isAutomatic: true) }
     }
 
     func summarize(_ recording: Recording) {
@@ -429,6 +477,8 @@ final class LibraryStore: ObservableObject {
                 try database.saveSummary(result, model: model, recordingID: id)
                 agreementRevision += 1
                 Log.write(String(format: "summarised %@ in %.1f s", recording.fileName, Date().timeIntervalSince(started)))
+            } catch SummaryError.trialEnded {
+                freeCallsRanOut(at: id)
             } catch {
                 summaryErrors[id] = error.localizedDescription
                 Log.write("summary of \(recording.fileName) failed: \(Log.describe(error))")
@@ -869,6 +919,10 @@ enum AIService: String, CaseIterable, Identifiable {
 
 extension Recording {
     var rowID: Int64 { id ?? -1 }
+
+    var lacksTranscript: Bool {
+        !fileMissing && (transcriptStatus == .none || transcriptStatus == .failed)
+    }
 
     var channelName: String { Self.channelName(for: sourceLabel) }
 

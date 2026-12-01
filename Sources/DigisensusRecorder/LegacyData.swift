@@ -11,7 +11,7 @@ enum LegacyData {
         "messagesRead", "messagesNotifiedThrough", "messagesCache",
         "transcriptionProvider", "transcriptionPreset", "transcriptionServer", "transcriptionModel", "transcriptionLanguage",
         "summaryProvider", "summaryPreset", "summaryServer", "summaryModel", "serverAddressesAreAPIRoots",
-        "agentAccess", "agentReadArchive", "agentControlRecording",
+        "agentAccess", "agentReadArchive", "agentControlRecording", TrialOffer.dismissedKey,
     ]
 
     static func copyFromDirectDownloadIfNeeded() -> Bool {
