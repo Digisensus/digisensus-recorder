@@ -52,6 +52,12 @@ Recordings stay on your Mac. An open source alternative to Granola, Otter.ai and
 
 <p align="center"><img src="docs/screenshots/menu-bar.png" alt="Menu bar call recorder with auto-record and recent calls" width="300"><br>One click from the menu bar</p>
 
+**[Download for Mac](https://recorder.digisensus.com/download)** (macOS 15 Sequoia or later). The app is signed and notarized by Apple and keeps itself up to date. Or install it with [Homebrew](https://brew.sh):
+
+```sh
+brew install --cask digisensus/tap/digisensus-recorder
+```
+
 ## See it in action
 
 **Set up in about a minute:** permissions, a quick audio test, and optional transcripts and summaries.
@@ -72,12 +78,12 @@ https://github.com/user-attachments/assets/66f937bb-d9b9-419b-8b79-15def55f4e2a
 
 ## What it does
 
-- **Records any call.** Zoom, Google Meet, Microsoft Teams, FaceTime, WhatsApp, Viber, Telegram, Slack and any other app, plus iPhone phone calls answered on your Mac through Continuity. Your microphone and the other side are kept as separate channels, so transcripts know who said what. When several people speak on the other side, a transcript made with a Digisensus account tells them apart as Speaker 1, Speaker 2 and so on, and you can give each of them a name.
+- **Records any call.** Zoom, Google Meet, Microsoft Teams, FaceTime, WhatsApp, Viber, Telegram, Slack and any other app, plus iPhone phone calls answered on your Mac through Continuity. Your microphone and the other side are kept as separate channels, so transcripts know who said what. When several people speak on the other side, a transcript made by Digisensus tells them apart as Speaker 1, Speaker 2 and so on, and you can give each of them a name.
 - **No meeting bot.** It records the audio on your Mac, so no notetaker joins the call, nobody sees an extra participant, and it works for any call, not just scheduled meetings.
 - **Starts and stops with your call.** Auto-record begins when a call starts and ends when you hang up, with a banner and a Stop button so you always know. Nothing is captured between calls.
 - **Private, on your Mac.** Audio only, never the screen. Recordings are Ogg Opus files in `~/Music/Digisensus Recorder`, and nothing is uploaded unless you choose to transcribe.
-- **Transcription and AI meeting notes when you want them.** Summaries list the decisions with their reasons and the action items as a checklist of who does what by when, grouped by topic in long calls, like meeting minutes written for you. Send the action items to Reminders, Things or OmniFocus, or share them with any other to-do app. They also pick out the meetings and deadlines agreed in the call so you can add them to your calendar in one click. Use a Digisensus account (free daily credit, sign in with your email, no password), your own server (any OpenAI-compatible speech-to-text and chat server, such as Ollama or LM Studio), or a cloud AI provider with your own API key: OpenAI, Anthropic, Google Gemini, Mistral, Groq, Together AI, DeepSeek, xAI or OpenRouter. Or skip AI entirely.
-- **In your language.** The app speaks 25 languages, from English, Spanish and Chinese to Lithuanian, and writes summaries, decisions and tasks in the language you choose, whatever language the call was in.
+- **Transcription and AI meeting notes when you want them.** Summaries list the decisions with their reasons and the action items as a checklist of who does what by when, grouped by topic in long calls, like meeting minutes written for you. Send the action items to Reminders, Things or OmniFocus, or share them with any other to-do app. They also pick out the meetings and deadlines agreed in the call so you can add them to your calendar in one click. Try Digisensus on your first 3 calls with no sign-up and no email; after that it stays free, up to 3 hours of transcripts a day, once you sign in with your email (no password). Or use your own server (any OpenAI-compatible speech-to-text and chat server, such as Ollama or LM Studio), or a cloud AI provider with your own API key: OpenAI, Anthropic, Google Gemini, Mistral, Groq, Together AI, DeepSeek, xAI or OpenRouter. Or skip AI entirely.
+- **In your language.** Digisensus transcribes calls in 100 languages and detects the language by itself. The app speaks 25 languages, from English, Spanish and Chinese to Lithuanian, and writes summaries, decisions and tasks in the language you choose, whatever language the call was in.
 - **Organised.** Browse by day in the calendar, filter by app or tag, and search every transcript. Inside a call, search its transcript with ⌘F, and watch it follow the recording as it plays, with the spoken line highlighted. Each call has its own notes. Copy a transcript, or export it as plain text, Markdown, subtitles (SRT), a spreadsheet (CSV) or JSON.
 - **Works with AI agents.** The bundled `recorder` command and its MCP server let Claude Code, Codex and other agents list, search, export and summarise recordings, and start or stop recording. Turn it on in Settings › Advanced. The command lives inside the app, at `Digisensus Recorder.app/Contents/MacOS/recorder`.
 
@@ -129,13 +135,13 @@ Digisensus Recorder is free and open source under the GPL. Like them, it gives y
 On your Mac, as Ogg Opus audio files in `~/Music/Digisensus Recorder`. Nothing is uploaded unless you ask for a transcript. Transcription runs on the Digisensus service or on an OpenAI-compatible server you choose, which can be one running on your own Mac.
 
 **What does the app send to Digisensus when I don't use the Digisensus service?**
-Every 15 minutes while it runs, the app checks for messages from Digisensus, sending its version and how it was installed (the download, Homebrew or the App Store). Unless you turn off Settings › Advanced › Share usage statistics, the check also carries an identifier derived from your Mac (a one-way hash, not the serial number), whether the app just started, the Mac model and chip (such as Mac16,5 and Apple M4 Max), your preferred language, the language the app is shown in and which AI service you chose (Digisensus, your own or none, and for your own the kind, such as Ollama or OpenAI, never its address or key). That is how we count how many people use each version. Recordings, transcripts and notes are never part of it.
+Every 15 minutes while it runs, the app checks for messages from Digisensus, sending its version and how it was installed (the download, Homebrew or the App Store). While you are not signed in, it also asks at launch whether the free calls are offered where you are, with the same two details. Unless you turn off Settings › Advanced › Share usage statistics, the check also carries an identifier derived from your Mac (a one-way hash, not the serial number), whether the app just started, the Mac model and chip (such as Mac16,5 and Apple M4 Max), your preferred language, the language the app is shown in and which AI service you chose (Digisensus, your own or none, and for your own the kind, such as Ollama or OpenAI, never its address or key). That is how we count how many people use each version. Recordings, transcripts and notes are never part of it.
 
 **I used the direct download. Can I switch to the Mac App Store version?**
 Yes. On its first launch the App Store version copies your library (transcripts, summaries, titles, notes, tags) and settings from the direct download, and leaves the original untouched. Sign in again, or re-enter your own API keys, in Settings › Transcription & AI: macOS keeps passwords and keys private to the copy that saved them. Recordings are shared, since both use `~/Music/Digisensus Recorder`. You'll be asked for the permissions again, because macOS treats the App Store copy as a new app.
 
 **Is it free?**
-Yes. Recording is free with no account. Transcripts and summaries through a Digisensus account come with free daily credit, or you can use your own AI service instead.
+Yes. Recording is free with no account. Digisensus transcribes and summarises your first 3 calls with no sign-up; after that, sign in with your email and it stays free, up to 3 hours of transcripts a day. Or use your own AI service instead.
 
 **Is it legal to record calls?**
 Recording laws differ between countries and states. Telling others that the call is being recorded, and getting their consent where required, is up to you.
