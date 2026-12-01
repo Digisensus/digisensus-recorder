@@ -9,12 +9,15 @@ import Sparkle
 enum AppDistribution: String {
     case direct
     case appStore = "appstore"
+    case homebrew
 
     #if APP_STORE
     static let current = AppDistribution.appStore
     #else
-    static let current = AppDistribution.direct
+    static let current: AppDistribution = HomebrewInstall.owns(Bundle.main.bundleURL) ? .homebrew : .direct
     #endif
+
+    var updatesItself: Bool { self != .appStore }
 }
 
 enum AppVersion {
@@ -91,7 +94,7 @@ final class UpdateController: NSObject, ObservableObject {
     init(model: RecorderModel) {
         self.model = model
         let key = Bundle.main.object(forInfoDictionaryKey: "SUPublicEDKey") as? String ?? ""
-        isEnabled = AppDistribution.current == .direct && !key.isEmpty
+        isEnabled = AppDistribution.current.updatesItself && !key.isEmpty
         installsAutomatically = UserDefaults.standard.object(forKey: "SUAutomaticallyUpdate") as? Bool ?? true
         super.init()
         guard isEnabled else { return }
