@@ -7,151 +7,151 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يتحقق Digisensus Recorder من علامات التبويب المفتوحة في متصفحك ليسمّي مكالمة المتصفح باسم تطبيق الاجتماع، مثل Zoom أو Teams. وبدون ذلك، تُسمّى المكالمة باسم المتصفح."
+            "value": "يتحقق Digisensus Recorder من علامات التبويب المفتوحة في متصفحك ليسمّي مكالمة المتصفح باسم تطبيق الاجتماع، مثل Zoom أو Teams. وبدون ذلك، تُسمّى المكالمة باسم المتصفح. كما يميّز المكالمات عن المواقع الأخرى."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digisensus Recorder kontroluje otevřené panely prohlížeče, aby hovor v prohlížeči pojmenoval podle aplikace schůzky, např. Zoom nebo Teams. Bez tohoto oprávnění dostane hovor název podle prohlížeče."
+            "value": "Digisensus Recorder kontroluje otevřené panely prohlížeče, aby hovor v prohlížeči pojmenoval podle aplikace schůzky, např. Zoom nebo Teams. Bez tohoto oprávnění dostane hovor název podle prohlížeče. Také odlišuje hovory od ostatních webů."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digisensus Recorder tjekker din browsers åbne faner for at navngive et browseropkald efter mødeappen, f.eks. Zoom eller Teams. Uden dette får opkaldet navn efter browseren."
+            "value": "Digisensus Recorder tjekker din browsers åbne faner for at navngive et browseropkald efter mødeappen, f.eks. Zoom eller Teams. Uden dette får opkaldet navn efter browseren. Skelner også opkald fra andre websteder."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digisensus Recorder prüft die geöffneten Tabs Ihres Browsers, um einen Anruf im Browser nach seiner Meeting-App wie Zoom oder Teams zu benennen. Ohne diese Berechtigung wird der Anruf nach dem Browser benannt."
+            "value": "Digisensus Recorder prüft die geöffneten Tabs Ihres Browsers, um einen Anruf im Browser nach seiner Meeting-App wie Zoom oder Teams zu benennen. Ohne diese Berechtigung wird der Anruf nach dem Browser benannt. Unterscheidet außerdem Anrufe von anderen Websites."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digisensus Recorder checks your browser's open tabs to name a browser call by its meeting app, like Zoom or Teams. Without this, the call is named after the browser."
+            "value": "Digisensus Recorder checks your browser's open tabs to name a browser call by its meeting app, like Zoom or Teams. Without this, the call is named after the browser. It also tells calls apart from other websites."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digisensus Recorder consulta las pestañas abiertas de tu navegador para nombrar una llamada hecha en el navegador según su app de reuniones, como Zoom o Teams. Sin este permiso, la llamada recibe el nombre del navegador."
+            "value": "Digisensus Recorder consulta las pestañas abiertas de tu navegador para nombrar una llamada hecha en el navegador según su app de reuniones, como Zoom o Teams. Sin este permiso, la llamada recibe el nombre del navegador. También distingue las llamadas de otros sitios web."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digisensus Recorder consulte les onglets ouverts de votre navigateur pour nommer un appel passé dans le navigateur d’après son app de réunion, comme Zoom ou Teams. Sans cette autorisation, l’appel porte le nom du navigateur."
+            "value": "Digisensus Recorder consulte les onglets ouverts de votre navigateur pour nommer un appel passé dans le navigateur d’après son app de réunion, comme Zoom ou Teams. Sans cette autorisation, l’appel porte le nom du navigateur. Distingue aussi les appels des autres sites web."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digisensus Recorder בודקת את הלשוניות הפתוחות בדפדפן כדי לתת לשיחה בדפדפן את שם אפליקציית הפגישות, כמו Zoom או Teams. בלי זה, השיחה תיקרא על שם הדפדפן."
+            "value": "Digisensus Recorder בודקת את הלשוניות הפתוחות בדפדפן כדי לתת לשיחה בדפדפן את שם אפליקציית הפגישות, כמו Zoom או Teams. בלי זה, השיחה תיקרא על שם הדפדפן. בנוסף, מבחין בין שיחות לאתרים אחרים."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digisensus Recorder आपके ब्राउज़र के खुले टैब जाँचता है, ताकि ब्राउज़र कॉल को उसके मीटिंग ऐप, जैसे Zoom या Teams, के नाम से दिखा सके। इसके बिना, कॉल का नाम ब्राउज़र के नाम पर रखा जाता है।"
+            "value": "Digisensus Recorder आपके ब्राउज़र के खुले टैब जाँचता है, ताकि ब्राउज़र कॉल को उसके मीटिंग ऐप, जैसे Zoom या Teams, के नाम से दिखा सके। इसके बिना, कॉल का नाम ब्राउज़र के नाम पर रखा जाता है। यह कॉल को दूसरी वेबसाइटों से अलग भी पहचानता है।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digisensus Recorder memeriksa tab yang terbuka di browser Anda untuk menamai panggilan browser berdasarkan app rapatnya, seperti Zoom atau Teams. Tanpa izin ini, panggilan dinamai sesuai browser."
+            "value": "Digisensus Recorder memeriksa tab yang terbuka di browser Anda untuk menamai panggilan browser berdasarkan app rapatnya, seperti Zoom atau Teams. Tanpa izin ini, panggilan dinamai sesuai browser. Juga membedakan panggilan dari situs web lain."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digisensus Recorder controlla le schede aperte del browser per dare a una chiamata nel browser il nome della sua app per riunioni, come Zoom o Teams. Senza questo permesso, la chiamata prende il nome del browser."
+            "value": "Digisensus Recorder controlla le schede aperte del browser per dare a una chiamata nel browser il nome della sua app per riunioni, come Zoom o Teams. Senza questo permesso, la chiamata prende il nome del browser. Distingue anche le chiamate dagli altri siti web."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digisensus Recorderはブラウザで開いているタブを確認し、ブラウザでの通話にZoomやTeamsなどの会議App名を付けます。許可しない場合、通話にはブラウザ名が付きます。"
+            "value": "Digisensus Recorderはブラウザで開いているタブを確認し、ブラウザでの通話にZoomやTeamsなどの会議App名を付けます。許可しない場合、通話にはブラウザ名が付きます。通話とほかのWebサイトの区別にも使用します。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digisensus Recorder는 브라우저에서 열린 탭을 확인하여 브라우저 통화의 이름을 Zoom이나 Teams 같은 회의 앱 이름으로 지정합니다. 허용하지 않으면 통화 이름에 브라우저 이름이 사용됩니다."
+            "value": "Digisensus Recorder는 브라우저에서 열린 탭을 확인하여 브라우저 통화의 이름을 Zoom이나 Teams 같은 회의 앱 이름으로 지정합니다. 허용하지 않으면 통화 이름에 브라우저 이름이 사용됩니다. 통화와 다른 웹사이트를 구분하는 데에도 사용합니다."
           }
         },
         "lt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digisensus Recorder tikrina atidarytus naršyklės skirtukus, kad skambutį naršyklėje pavadintų pagal susitikimų programą, pvz., Zoom ar Teams. Be šio leidimo skambutis pavadinamas naršyklės vardu."
+            "value": "Digisensus Recorder tikrina atidarytus naršyklės skirtukus, kad skambutį naršyklėje pavadintų pagal susitikimų programą, pvz., Zoom ar Teams. Be šio leidimo skambutis pavadinamas naršyklės vardu. Taip pat atskiria skambučius nuo kitų svetainių."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digisensus Recorder bekijkt de geopende tabbladen in je browser om een browsergesprek te vernoemen naar de vergaderapp, zoals Zoom of Teams. Zonder deze toestemming krijgt het gesprek de naam van de browser."
+            "value": "Digisensus Recorder bekijkt de geopende tabbladen in je browser om een browsergesprek te vernoemen naar de vergaderapp, zoals Zoom of Teams. Zonder deze toestemming krijgt het gesprek de naam van de browser. Onderscheidt ook gesprekken van andere websites."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digisensus Recorder sprawdza otwarte karty przeglądarki, aby nazwać rozmowę w przeglądarce według aplikacji spotkania, np. Zoom lub Teams. Bez tego rozmowa otrzyma nazwę przeglądarki."
+            "value": "Digisensus Recorder sprawdza otwarte karty przeglądarki, aby nazwać rozmowę w przeglądarce według aplikacji spotkania, np. Zoom lub Teams. Bez tego rozmowa otrzyma nazwę przeglądarki. Odróżnia też rozmowy od innych witryn."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Digisensus Recorder verifica as abas abertas do navegador para nomear uma chamada no navegador pelo app de reunião, como Zoom ou Teams. Sem isso, a chamada recebe o nome do navegador."
+            "value": "O Digisensus Recorder verifica as abas abertas do navegador para nomear uma chamada no navegador pelo app de reunião, como Zoom ou Teams. Sem isso, a chamada recebe o nome do navegador. Também diferencia chamadas de outros sites."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digisensus Recorder проверяет открытые вкладки браузера, чтобы назвать звонок в браузере по приложению встречи, например Zoom или Teams. Без этого звонок называется по имени браузера."
+            "value": "Digisensus Recorder проверяет открытые вкладки браузера, чтобы назвать звонок в браузере по приложению встречи, например Zoom или Teams. Без этого звонок называется по имени браузера. Также отличает звонки от других сайтов."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digisensus Recorder kontrollerar webbläsarens öppna flikar för att namnge ett webbläsarsamtal efter mötesappen, till exempel Zoom eller Teams. Utan detta namnges samtalet efter webbläsaren."
+            "value": "Digisensus Recorder kontrollerar webbläsarens öppna flikar för att namnge ett webbläsarsamtal efter mötesappen, till exempel Zoom eller Teams. Utan detta namnges samtalet efter webbläsaren. Skiljer också samtal från andra webbplatser."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digisensus Recorder ตรวจสอบแท็บที่เปิดอยู่ในเบราว์เซอร์เพื่อตั้งชื่อการโทรผ่านเบราว์เซอร์ตามแอปประชุม เช่น Zoom หรือ Teams หากไม่อนุญาต การโทรจะใช้ชื่อเบราว์เซอร์แทน"
+            "value": "Digisensus Recorder ตรวจสอบแท็บที่เปิดอยู่ในเบราว์เซอร์เพื่อตั้งชื่อการโทรผ่านเบราว์เซอร์ตามแอปประชุม เช่น Zoom หรือ Teams หากไม่อนุญาต การโทรจะใช้ชื่อเบราว์เซอร์แทน และยังแยกการโทรออกจากเว็บไซต์อื่นด้วย"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digisensus Recorder, tarayıcıdaki bir görüşmeyi Zoom veya Teams gibi toplantı uygulamasının adıyla adlandırmak için tarayıcınızın açık sekmelerini denetler. Bu izin olmadan görüşme, tarayıcının adıyla adlandırılır."
+            "value": "Digisensus Recorder, tarayıcıdaki bir görüşmeyi Zoom veya Teams gibi toplantı uygulamasının adıyla adlandırmak için tarayıcınızın açık sekmelerini denetler. Bu izin olmadan görüşme, tarayıcının adıyla adlandırılır. Ayrıca görüşmeleri diğer web sitelerinden ayırt eder."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digisensus Recorder перевіряє відкриті вкладки браузера, щоб назвати дзвінок у браузері за програмою зустрічі, як-от Zoom чи Teams. Без цього дзвінок матиме назву браузера."
+            "value": "Digisensus Recorder перевіряє відкриті вкладки браузера, щоб назвати дзвінок у браузері за програмою зустрічі, як-от Zoom чи Teams. Без цього дзвінок матиме назву браузера. Також відрізняє дзвінки від інших сайтів."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digisensus Recorder kiểm tra các tab đang mở trong trình duyệt để đặt tên cuộc gọi trên trình duyệt theo ứng dụng họp, như Zoom hoặc Teams. Nếu không cho phép, cuộc gọi sẽ được đặt theo tên trình duyệt."
+            "value": "Digisensus Recorder kiểm tra các tab đang mở trong trình duyệt để đặt tên cuộc gọi trên trình duyệt theo ứng dụng họp, như Zoom hoặc Teams. Nếu không cho phép, cuộc gọi sẽ được đặt theo tên trình duyệt. Đồng thời phân biệt cuộc gọi với các trang web khác."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digisensus Recorder 会检查浏览器中打开的标签页，以便按会议 App（如 Zoom 或 Teams）为浏览器通话命名。如果不允许，通话将以浏览器名称命名。"
+            "value": "Digisensus Recorder 会检查浏览器中打开的标签页，以便按会议 App（如 Zoom 或 Teams）为浏览器通话命名。如果不允许，通话将以浏览器名称命名。还可用于区分通话和其他网站。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digisensus Recorder 會檢查瀏覽器中打開的標籤頁，以便依會議 App（如 Zoom 或 Teams）為瀏覽器通話命名。若不允許，通話將以瀏覽器名稱命名。"
+            "value": "Digisensus Recorder 會檢查瀏覽器中打開的標籤頁，以便依會議 App（如 Zoom 或 Teams）為瀏覽器通話命名。若不允許，通話將以瀏覽器名稱命名。也可用於區分通話與其他網站。"
           }
         }
       }

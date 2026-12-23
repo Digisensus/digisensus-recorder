@@ -718,6 +718,7 @@ struct LiveRecordingView: View {
                      : "Press Stop or ⌘R when you're done")
                     .font(.system(size: 14))
                     .foregroundStyle(Palette.secondary)
+                NeverRecordButton(model: model)
                 if let message = model.message {
                     Text(message).font(.system(size: 12)).foregroundStyle(Palette.recordInk)
                 }

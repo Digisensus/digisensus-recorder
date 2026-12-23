@@ -110,6 +110,8 @@ private struct GeneralSettings: View {
                 }
             }
 
+            if model.autoRecord { AppRulesSection(rules: model.rules, permissions: permissions) }
+
             Section("Storage & permissions") {
                 LabeledContent {
                     Button("Show in Finder", action: model.revealFolder)

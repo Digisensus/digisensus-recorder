@@ -62,11 +62,41 @@ extension AudioProcess {
             }
             .max { ($0.localizedName?.count ?? 0) < ($1.localizedName?.count ?? 0) }
     }
+
+    var owningApp: NSRunningApplication? {
+        let itself = NSRunningApplication(processIdentifier: pid)
+        if itself?.activationPolicy == .regular { return itself }
+        let parent = NSWorkspace.shared.runningApplications
+            .filter { app in
+                guard app.activationPolicy != .prohibited, let id = app.bundleIdentifier else { return false }
+                return bundleID.hasPrefix(id + ".")
+            }
+            .max { ($0.bundleIdentifier?.count ?? 0) < ($1.bundleIdentifier?.count ?? 0) }
+        return parent ?? (itself?.activationPolicy == .accessory ? itself : nil)
+    }
 }
 
 struct DetectedCall: Equatable {
+    static let phoneKey = "calls"
+
+    let key: String
     let label: String
     let source: AudioSource
+    let usual: RecordingChoice?
+
+    var ruleName: String {
+        key == Self.phoneKey ? String(localized: "Phone & FaceTime calls") : label
+    }
+
+    var fileLabel: String {
+        label.replacing(#/[\/:]/#, with: "-")
+    }
+
+    func rule(_ choice: RecordingChoice) -> AppRule {
+        var bundleID: String?
+        if case .application(let id) = source { bundleID = id }
+        return AppRule(key: key, name: ruleName, bundleID: bundleID, choice: choice)
+    }
 }
 
 enum CallDetector {
@@ -107,31 +137,70 @@ enum CallDetector {
     private static let callDaemons: Set<String> = ["avconferenced", "callservicesd"]
     private static let callApps: Set<String> = ["com.apple.FaceTime", "com.apple.mobilephone"]
 
-    @MainActor static func currentCall() -> DetectedCall? {
+    @MainActor static func currentCalls() -> [DetectedCall] {
         let own = ProcessInfo.processInfo.processIdentifier
         let capturing = AudioProcess.all().filter { $0.isCapturing && $0.pid != own }
+        var calls: [DetectedCall] = []
 
         if let test = ProcessInfo.processInfo.environment["DSREC_DETECT_PROCESS"],
            capturing.contains(where: { $0.name == test }) {
-            return DetectedCall(label: "Test", source: .calls)
+            calls.append(DetectedCall(key: "test", label: "Test", source: .calls, usual: .record))
         }
-
         if capturing.contains(where: { callDaemons.contains($0.name) || callApps.contains($0.bundleID) }) {
             let faceTimeIsOpen = NSWorkspace.shared.runningApplications
                 .contains { $0.bundleIdentifier == "com.apple.FaceTime" }
-            return DetectedCall(label: faceTimeIsOpen ? "FaceTime" : "Phone", source: .calls)
+            calls.append(DetectedCall(key: DetectedCall.phoneKey, label: faceTimeIsOpen ? "FaceTime" : "Phone",
+                                      source: .calls, usual: .record))
         }
         for process in capturing {
-            let bundleID = process.appBundleID
-            guard let app = knownApps.first(where: { bundleID.hasPrefix($0.prefix) }) else { continue }
-            let label = app.isBrowser ? webMeetingLabel(inWindowsOf: app.appBundleID) ?? app.label : app.label
-            return DetectedCall(label: label, source: .application(bundleID: app.appBundleID))
+            guard let call = call(in: process), !calls.contains(where: { $0.key == call.key }) else { continue }
+            calls.append(call)
         }
-        return nil
+        return calls
     }
 
-    @MainActor private static func webMeetingLabel(inWindowsOf bundleID: String) -> String? {
-        windowTitleLabel(of: bundleID) ?? BrowserMeetings.shared.label(in: bundleID)
+    @MainActor private static func call(in process: AudioProcess) -> DetectedCall? {
+        let bundleID = process.appBundleID
+        if let app = knownApps.first(where: { bundleID.hasPrefix($0.prefix) }) {
+            return app.isBrowser ? webCall(in: app) : knownCall(in: app)
+        }
+        guard !bundleID.hasPrefix("com.apple."), let owner = process.owningApp, let id = owner.bundleIdentifier,
+              !id.hasPrefix("com.apple."), id != Bundle.main.bundleIdentifier else { return nil }
+        return DetectedCall(key: id, label: owner.localizedName ?? id, source: .application(bundleID: id), usual: nil)
+    }
+
+    private static func knownCall(in app: KnownApp) -> DetectedCall {
+        DetectedCall(key: app.appBundleID, label: app.label, source: .application(bundleID: app.appBundleID), usual: .record)
+    }
+
+    @MainActor private static func webCall(in browser: KnownApp) -> DetectedCall? {
+        let site: WebSite
+        switch BrowserMeetings.shared.lookUp(in: browser.appBundleID) {
+        case .pending: return nil
+        case .found(let found): site = found
+        case .unreadable:
+            guard let label = windowTitleLabel(of: browser.appBundleID) else { return knownCall(in: browser) }
+            site = .meeting(label)
+        }
+        return DetectedCall(key: site.key, label: site.name, source: .application(bundleID: browser.appBundleID),
+                            usual: site.usual)
+    }
+
+    static func isBrowser(_ key: String) -> Bool {
+        knownApps.contains { $0.isBrowser && $0.appBundleID == key }
+    }
+
+    static func installedApps() -> [AppRule] {
+        let installed = knownApps.filter {
+            NSWorkspace.shared.urlForApplication(withBundleIdentifier: $0.appBundleID) != nil
+        }
+        let phone = DetectedCall(key: DetectedCall.phoneKey, label: "Phone", source: .calls, usual: .record)
+        return ([phone] + installed.map(knownCall)).map { $0.rule(.record) }
+    }
+
+    static func meetingLabel(inWindowTitles titles: [String]) -> String? {
+        let candidates = titles.filter { !$0.contains("YouTube") }
+        return webMeetings.first { meeting in candidates.contains { $0.contains(meeting.keyword) } }?.label
     }
 
     private static let canReadWindowTitles = CGPreflightScreenCaptureAccess()
@@ -146,6 +215,6 @@ enum CallDetector {
         let titles = windows
             .filter { pids.contains(($0[kCGWindowOwnerPID] as? pid_t) ?? -1) }
             .compactMap { $0[kCGWindowName] as? String }
-        return webMeetings.first { meeting in titles.contains { $0.contains(meeting.keyword) } }?.label
+        return meetingLabel(inWindowTitles: titles)
     }
 }

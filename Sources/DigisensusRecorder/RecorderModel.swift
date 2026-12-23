@@ -74,6 +74,8 @@ final class RecorderModel: ObservableObject {
     @Published var liveNotes = ""
     @Published private(set) var currentCall: DetectedCall?
     @Published private(set) var autoStarted = false
+    @Published private(set) var unknownCall: DetectedCall?
+    let rules = CallRules()
     @Published private(set) var audioTest = AudioTest.idle
 
     enum AudioTest: Equatable {
@@ -93,7 +95,8 @@ final class RecorderModel: ObservableObject {
     private(set) lazy var library = LibraryStore(folder: folder)
     private var startedAt: Date?
     private var callTimer: Timer?
-    private var callStreak = 0
+    private var streaks: [String: Int] = [:]
+    private static let steadyPolls = 3
     private(set) var lastCallSeen: Date?
     private var testPeaks: (me: Float, them: Float)?
     private var autoSuppressed = false
@@ -253,10 +256,12 @@ final class RecorderModel: ObservableObject {
             autoStatus = nil
             return
         }
-        if let call = CallDetector.currentCall() {
+        let calls = CallDetector.currentCalls()
+        streaks = calls.reduce(into: [:]) { $0[$1.key] = (streaks[$1.key] ?? 0) + 1 }
+        followRules(for: calls)
+        if let call = ongoingCall(among: calls) {
             lastCallSeen = Date()
-            callStreak += 1
-            if !isRecording, !isBusy, !autoSuppressed, callStreak >= 3 {
+            if !isRecording, !isBusy, !autoSuppressed, isSteady(call) {
                 Task { await start(detected: call) }
             }
             if !isRecording {
@@ -264,7 +269,6 @@ final class RecorderModel: ObservableObject {
                     ? String(localized: "\(call.label) call – not recording") : String(localized: "\(call.label) call detected…")
             }
         } else {
-            callStreak = 0
             let callEnded = Date().timeIntervalSince(lastCallSeen ?? .distantPast) > Self.callEndGrace
             if callEnded { autoSuppressed = false }
             if isRecording, autoStarted, !isBusy, callEnded {
@@ -272,6 +276,41 @@ final class RecorderModel: ObservableObject {
             }
             if !isRecording { autoStatus = String(localized: "Waiting for a call…") }
         }
+    }
+
+    private func isSteady(_ call: DetectedCall) -> Bool {
+        streaks[call.key, default: 0] >= Self.steadyPolls
+    }
+
+    private func followRules(for calls: [DetectedCall]) {
+        for call in calls where streaks[call.key] == Self.steadyPolls && rules.choice(for: call) != nil {
+            rules.noteUse(of: call)
+        }
+        guard !isRecording, !isBusy,
+              let unknown = calls.first(where: { isSteady($0) && rules.choice(for: $0) == nil }) else { return }
+        rules.noteUse(of: unknown)
+        unknownCall = unknown
+    }
+
+    private func ongoingCall(among calls: [DetectedCall]) -> DetectedCall? {
+        if isRecording, autoStarted, let currentCall {
+            let ongoing = rules.continuation(of: currentCall, among: calls)
+            if let ongoing, ongoing != currentCall { self.currentCall = ongoing }
+            return ongoing
+        }
+        let wanted = calls.filter { rules.choice(for: $0) == .record }
+        return wanted.first(where: isSteady) ?? wanted.first
+    }
+
+    func alwaysRecord(_ call: DetectedCall) {
+        rules.set(.record, for: call.rule(.record))
+    }
+
+    func neverRecordCurrentCall(discarding: Bool) {
+        guard isRecording, autoStarted, let currentCall else { return }
+        rules.set(.never, for: currentCall.rule(.never))
+        autoSuppressed = true
+        Task { await stop(discarding: discarding) }
     }
 
     private func notify(_ title: String, _ body: String) {
@@ -316,7 +355,7 @@ final class RecorderModel: ObservableObject {
             let stamp = Date().formatted(.verbatim(
                 "\(year: .defaultDigits)-\(month: .twoDigits)-\(day: .twoDigits)_\(hour: .twoDigits(clock: .twentyFourHour, hourCycle: .zeroBased))-\(minute: .twoDigits)-\(second: .twoDigits)",
                 timeZone: .current, calendar: .current))
-            let final = Self.unusedRecordingURL(in: folder, named: "rec-\(stamp)" + (detected.map { "-\($0.label)" } ?? ""))
+            let final = Self.unusedRecordingURL(in: folder, named: "rec-\(stamp)" + (detected.map { "-\($0.fileLabel)" } ?? ""))
             let url = RecordingFile.captureURL(for: final)
             try await engine.start(source: source, microphoneID: micID.isEmpty ? nil : micID,
                                    url: url, autoBalance: autoBalance,
@@ -348,7 +387,7 @@ final class RecorderModel: ObservableObject {
         }
     }
 
-    func stop() async {
+    func stop(discarding: Bool = false) async {
         guard isRecording, !isBusy else { return }
         isBusy = true
         defer { isBusy = false }
@@ -374,14 +413,14 @@ final class RecorderModel: ObservableObject {
         micLevel = 0
         autoStarted = false
 
-        if unanswered {
+        if unanswered || discarding {
             let label = currentCall?.label ?? "Call"
-            Log.write("discarding unanswered \(label) call (\(lastFile?.lastPathComponent ?? "-"))")
+            Log.write("discarding \(discarding ? "unwanted" : "unanswered") \(label) call (\(lastFile?.lastPathComponent ?? "-"))")
             if let pending = pendingEncode { try? FileManager.default.removeItem(at: pending.capture) }
             if let lastFile { try? FileManager.default.removeItem(at: lastFile) }
             pendingEncode = nil
             lastFile = nil
-            lastDiscarded = Recording.channelName(for: currentCall?.label)
+            if !discarding { lastDiscarded = Recording.channelName(for: currentCall?.label) }
             return
         }
 

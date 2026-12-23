@@ -11,6 +11,8 @@ final class BannerPresenter {
         var detailLines = 1
         var button: String? = nil
         var action: () -> Void = {}
+        var secondButton: String? = nil
+        var secondAction: () -> Void = {}
     }
 
     private static let margin: CGFloat = 12
@@ -101,6 +103,19 @@ private struct BannerView: View {
                     .lineLimit(banner.detailLines)
                     .truncationMode(.middle)
                     .fixedSize(horizontal: false, vertical: banner.detailLines > 1)
+                if let title = banner.secondButton {
+                    Button {
+                        banner.secondAction()
+                        close()
+                    } label: {
+                        Text(title)
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(Palette.accent)
+                            .padding(.top, 3)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                }
             }
             Spacer(minLength: 8)
             if let title = banner.button {

@@ -6,7 +6,7 @@ enum LegacyData {
     private static let directPreferences = "Library/Preferences/com.digisensus.recorder.plist"
     private static let databaseFiles = ["recorder.sqlite", "recorder.sqlite-wal", "recorder.sqlite-shm"]
     private static let settingKeys = [
-        "onboardingDone", "aiService", "autoRecord", "autoBalance", "removeCrosstalk", "autoTranscribe", "autoSummarize",
+        "onboardingDone", "aiService", "autoRecord", "appRules", "newAppPolicy", "autoBalance", "removeCrosstalk", "autoTranscribe", "autoSummarize",
         "mic", "source", "showInDock", "digisensusLastEmail", "meetingNamesWanted", "askedSystemAudio",
         "messagesRead", "messagesNotifiedThrough", "messagesCache",
         "transcriptionProvider", "transcriptionPreset", "transcriptionServer", "transcriptionModel", "transcriptionLanguage",

@@ -86,7 +86,7 @@
     <key>NSMicrophoneUsageDescription</key>
     <string>Digisensus Recorder records your microphone into the right channel of the recording.</string>
     <key>NSAppleEventsUsageDescription</key>
-    <string>Digisensus Recorder checks your browser's open tabs to name a browser call by its meeting app, like Zoom or Teams. Without this, the call is named after the browser.</string>
+    <string>Digisensus Recorder checks your browser's open tabs to name a browser call by its meeting app, like Zoom or Teams. Without this, the call is named after the browser. It also tells calls apart from other websites.</string>
     <key>NSCalendarsWriteOnlyAccessUsageDescription</key>
     <string>Digisensus Recorder adds the meetings and deadlines agreed in a call to your calendar, only when you choose Add. It never reads your calendar.</string>
     <key>NSRemindersFullAccessUsageDescription</key>

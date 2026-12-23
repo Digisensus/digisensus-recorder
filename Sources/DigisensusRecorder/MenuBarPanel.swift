@@ -31,6 +31,9 @@ struct MenuBarPanel: View {
             }
 
             RecordButton(model: model, height: 52)
+            NeverRecordButton(model: model)
+                .padding(.horizontal, 4)
+                .padding(.top, -6)
 
             if AppDistribution.current == .appStore, updates.isOutdated {
                 HStack(spacing: 10) {

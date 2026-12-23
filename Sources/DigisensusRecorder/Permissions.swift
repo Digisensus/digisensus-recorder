@@ -195,6 +195,14 @@ final class Permissions: ObservableObject {
         }
     }
 
+    func allowWebsiteNames(in browser: String) {
+        Task {
+            let access = await Task.detached { BrowserMeetings.access(to: browser, ask: true) }.value
+            if access == .allowed { UserDefaults.standard.set(true, forKey: BrowserMeetings.wantedKey) }
+            refresh()
+        }
+    }
+
     func openSettings(for kind: Kind) {
         let url = kind == .notifications
             ? "x-apple.systempreferences:com.apple.Notifications-Settings.extension?id=\(Bundle.main.bundleIdentifier ?? "")"

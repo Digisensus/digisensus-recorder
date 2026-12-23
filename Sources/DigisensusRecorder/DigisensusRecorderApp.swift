@@ -97,7 +97,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             .sink { [weak self] recording, armed in self?.updateIcon(recording: recording, armed: armed) }
             .store(in: &observers)
         model.$isRecording.removeDuplicates().dropFirst().filter { $0 }
-            .sink { [weak self] _ in self?.showStartedBanner() }
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in self?.announceStart() }
+            .store(in: &observers)
+        model.$unknownCall.compactMap { $0 }
+            .sink { [weak self] call in self?.askAbout(call) }
             .store(in: &observers)
         model.$lastSaved.compactMap { $0 }
             .sink { [weak self] file in self?.showSavedBanner(file) }
@@ -171,11 +175,48 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    private func announceStart() {
+        guard model.autoStarted, let browser = model.currentCall?.key, CallDetector.isBrowser(browser) else {
+            showStartedBanner()
+            return
+        }
+        Task {
+            let offers = await BrowserMeetings.shouldOffer(for: browser)
+            guard model.isRecording else { return }
+            if offers { offerWebsiteNames(in: browser) } else { showStartedBanner() }
+        }
+    }
+
+    private func offerWebsiteNames(in browser: String) {
+        let model = model
+        let permissions = permissions
+        BrowserMeetings.markOffered(for: browser)
+        banner.show(.init(symbol: "record.circle.fill", tint: .red, title: String(localized: "Recording started"),
+                          detail: String(localized: "Allow website names, so only calls are recorded in \(model.currentCall?.label ?? "")."),
+                          detailLines: 3,
+                          button: String(localized: "Stop"), action: { if model.isRecording { model.toggle() } },
+                          secondButton: String(localized: "Allow…"),
+                          secondAction: { permissions.allowWebsiteNames(in: browser) }), for: 20)
+    }
+
     private func showStartedBanner() {
         let model = model
+        let detected = model.autoStarted ? model.currentCall : nil
         banner.show(.init(symbol: "record.circle.fill", tint: .red, title: String(localized: "Recording started"),
                           detail: model.recordingName ?? "",
-                          button: String(localized: "Stop"), action: { if model.isRecording { model.toggle() } }), for: 6)
+                          button: String(localized: "Stop"), action: { if model.isRecording { model.toggle() } },
+                          secondButton: detected.map { String(localized: "Never record \($0.ruleName)") },
+                          secondAction: { model.neverRecordCurrentCall(discarding: true) }), for: detected == nil ? 6 : 10)
+    }
+
+    private func askAbout(_ call: DetectedCall) {
+        let model = model
+        banner.show(.init(symbol: "questionmark.circle.fill", tint: .red,
+                          title: String(localized: "\(call.ruleName) is using the microphone"),
+                          detail: String(localized: "Record it now and every time? You can change this in Settings."),
+                          detailLines: 2,
+                          button: String(localized: "Record"), action: { model.alwaysRecord(call) },
+                          secondButton: String(localized: "Never record \(call.ruleName)")), for: 30)
     }
 
     private func showSavedBanner(_ file: URL) {

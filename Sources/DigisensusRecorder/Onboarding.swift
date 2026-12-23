@@ -430,7 +430,7 @@ private struct PermissionsStep: View {
                 Divider()
                 row(.meetingNames, symbol: "globe", ink: Palette.secondary, tint: Palette.fill,
                     title: "Browser meeting names", tag: "optional",
-                    detail: "Shows the meeting app, like Zoom or Teams, instead of the browser's name.",
+                    detail: "Shows the meeting app, like Zoom or Teams, instead of the browser's name. It also tells calls apart from other websites.",
                     action: permissions.meetingNamesRefused ? "Open Settings" : "Continue")
             }
             .card()
