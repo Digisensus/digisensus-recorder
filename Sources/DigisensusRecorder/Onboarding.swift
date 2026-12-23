@@ -15,7 +15,9 @@ final class OnboardingFlow: ObservableObject {
 
     nonisolated static let doneKey = "onboardingDone"
     static let onceMoreKey = "showIntroOnNextStart"
-    static let stepCount = 6
+    static let questions: [Question] = [.autoRecord, .openAtLogin] + (AppDistribution.current.asksAboutStatistics ? [.statistics] : [])
+    private static let firstQuestionStep = 5
+    static let stepCount = firstQuestionStep + questions.count + 1
     private static let languageChosenKey = "onboardingLanguageChosen"
 
     static var resumesAfterLanguageChoice: Bool { UserDefaults.standard.bool(forKey: languageChosenKey) }
@@ -24,8 +26,7 @@ final class OnboardingFlow: ObservableObject {
     @Published var aiChoice = AIChoice.account
     @Published var transcriptionService = ServiceDraft()
     @Published var summaryService = ServiceDraft()
-    @Published var autoRecord = true
-    @Published var openAtLogin = true
+    @Published private(set) var answers: [Question: Bool] = [:]
     @Published var signsInNow = false
     let signIn = SignInForm()
 
@@ -37,6 +38,16 @@ final class OnboardingFlow: ObservableObject {
             defaults.removeObject(forKey: Self.languageChosenKey)
             step = 1
         }
+    }
+
+    var question: Question? {
+        let index = step - Self.firstQuestionStep
+        return Self.questions.indices.contains(index) ? Self.questions[index] : nil
+    }
+
+    func answer(_ question: Question, _ yes: Bool) {
+        answers[question] = yes
+        step += 1
     }
 
     func chooseLanguage(_ code: String) {
@@ -67,8 +78,7 @@ final class OnboardingFlow: ObservableObject {
         }
         transcriptionService = Self.draft(of: library.transcription, for: .transcription)
         summaryService = Self.draft(of: library.summary, for: .summary)
-        autoRecord = model.autoRecord
-        openAtLogin = model.launchAtLogin
+        answers = [.autoRecord: model.autoRecord, .openAtLogin: model.launchAtLogin, .statistics: UsageStatistics.isShared]
     }
 
     private static func draft(of settings: some AIServiceSettings, for purpose: AIPurpose) -> ServiceDraft {
@@ -99,7 +109,12 @@ struct OnboardingView: View {
                 case 2: HowItWorksStep()
                 case 3: PermissionsStep(model: model, permissions: permissions)
                 case 4: AISetupStep(flow: flow, library: model.library, account: model.library.account, form: flow.signIn)
-                default: ReadyStep(flow: flow)
+                default:
+                    if let question = flow.question {
+                        QuestionStep(question: question, answer: flow.answers[question]) { flow.answer(question, $0) }
+                    } else {
+                        ReadyStep()
+                    }
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
@@ -110,7 +125,7 @@ struct OnboardingView: View {
                     .padding(.horizontal, 32)
             }
         }
-        .frame(width: 760, height: 540)
+        .frame(width: 760, height: 584)
         .background(Palette.canvas)
         .onAppear { permissions.startWatching() }
         .onDisappear { permissions.stopWatching() }
@@ -141,7 +156,7 @@ struct OnboardingView: View {
             if flow.step == 3, let permissionsHint {
                 Text(permissionsHint).font(.system(size: 13)).foregroundStyle(Palette.tertiary)
             }
-            primaryButton
+            if flow.question == nil { primaryButton }
         }
     }
 
@@ -589,12 +604,28 @@ private struct AISetupStep: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .frame(height: 176, alignment: .top)
             .card()
+            if let disclosure {
+                disclosure
+                    .font(.system(size: 12))
+                    .foregroundStyle(Palette.tertiary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 4)
+                    .padding(.top, -6)
+            }
         }
         .padding(.horizontal, 56)
         .task { await account.loadTrialOffer() }
     }
 
     private static var plainOptionWidth: CGFloat { 184 }
+
+    private var disclosure: Text? {
+        switch flow.aiChoice {
+        case .account: TrialOffer.disclosure
+        case .own: Text(AIService.ownDisclosure)
+        case .skip: nil
+        }
+    }
 
     private var accountOffer: LocalizedStringResource {
         account.offersTrial
@@ -648,15 +679,9 @@ private struct AISetupStep: View {
                 if flow.signsInNow {
                     EmailSignIn(account: account, form: form)
                 } else {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text(TrialOffer.lead)
-                            .font(.system(size: 14, weight: .semibold))
-                            .fixedSize(horizontal: false, vertical: true)
-                        Text(TrialOffer.privacy)
-                            .font(.system(size: 12))
-                            .foregroundStyle(Palette.secondary)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
+                    Text(TrialOffer.lead)
+                        .font(.system(size: 14, weight: .semibold))
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
         } else {
@@ -797,13 +822,13 @@ struct EmailSignIn: View {
                 if isStacked {
                     emailField
                     HStack(spacing: 10) {
-                        inviteCodeField
+                        if AppDistribution.current.offersInvites { inviteCodeField }
                         sendButton
                     }
                 } else {
                     HStack(spacing: 10) {
                         emailField
-                        inviteCodeField.frame(width: 170)
+                        if AppDistribution.current.offersInvites { inviteCodeField.frame(width: 170) }
                         sendButton
                     }
                 }
@@ -853,46 +878,14 @@ struct EmailSignIn: View {
 }
 
 private struct ReadyStep: View {
-    @ObservedObject var flow: OnboardingFlow
-
     var body: some View {
-        HStack(alignment: .top, spacing: 40) {
-            VStack(alignment: .leading, spacing: 20) {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("You're all set").font(.system(size: 28, weight: .bold)).tracking(-0.5)
-                    Text("Digisensus Recorder lives in your menu bar. Two last choices:")
-                        .font(.system(size: 15))
-                        .foregroundStyle(Palette.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                VStack(spacing: 0) {
-                    Toggle(isOn: $flow.autoRecord) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("Auto-record calls").font(.system(size: 14, weight: .semibold))
-                            Text("Starts and stops with your calls. Telling others they're being recorded is up to you.")
-                                .font(.system(size: 12))
-                                .foregroundStyle(Palette.secondary)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                    .padding(16)
-                    Divider()
-                    Toggle(isOn: $flow.openAtLogin) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("Open at login").font(.system(size: 14, weight: .semibold))
-                            Text("Always ready in the menu bar.").font(.system(size: 12)).foregroundStyle(Palette.secondary)
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                    .padding(16)
-                }
-                .toggleStyle(.switch)
-                .tint(Palette.accent)
-                .card()
+        VStack(spacing: 26) {
+            VStack(spacing: 8) {
+                Text("You're all set").font(.system(size: 28, weight: .bold)).tracking(-0.5)
+                Text("Digisensus Recorder lives in your menu bar.")
+                    .font(.system(size: 15))
+                    .foregroundStyle(Palette.secondary)
             }
-            .frame(width: 320)
-
             VStack(alignment: .trailing, spacing: 12) {
                 HStack(spacing: 14) {
                     Image(systemName: "wifi").font(.system(size: 12, weight: .semibold))
@@ -923,9 +916,8 @@ private struct ReadyStep: View {
                 }
                 .card()
             }
-            .padding(.top, 4)
+            .frame(width: 400)
         }
-        .padding(.horizontal, 56)
         .padding(.top, 4)
     }
 
@@ -991,8 +983,11 @@ enum OnboardingSetup {
         case .own: applyOwnService(flow, to: library)
         case .skip: library.aiService = .off
         }
-        model.autoRecord = flow.autoRecord
-        model.launchAtLogin = flow.openAtLogin
+        if let yes = flow.answers[.autoRecord] { model.autoRecord = yes }
+        if let yes = flow.answers[.openAtLogin] { model.launchAtLogin = yes }
+        if AppDistribution.current.asksAboutStatistics, let yes = flow.answers[.statistics] {
+            UserDefaults.standard.set(yes, forKey: UsageStatistics.sharingKey)
+        }
         UserDefaults.standard.set(true, forKey: OnboardingFlow.doneKey)
     }
 }

@@ -2,13 +2,16 @@ import Foundation
 
 enum UsageStatistics {
     static let sharingKey = "shareUsageStatistics"
+    static let sent: LocalizedStringResource = "Sent while the app runs: Mac model and chip, macOS and app version, language, country and the AI service you chose."
+    static let neverSent: LocalizedStringResource = "No name, email or identifier, and never your recordings, transcripts, notes or contacts."
+    static let isSharedAtFirst = !AppDistribution.current.asksAboutStatistics
 
     static var isShared: Bool {
-        UserDefaults.standard.object(forKey: sharingKey) as? Bool ?? true
+        UserDefaults.standard.object(forKey: sharingKey) as? Bool ?? isSharedAtFirst
     }
 
     static func tag(_ request: inout URLRequest, launch: Bool) {
-        AppVersion.tag(&request, withDevice: isShared)
+        AppVersion.tag(&request, withDevice: isShared && !AppDistribution.current.asksAboutStatistics)
         guard isShared else { return }
         if launch { request.setValue("1", forHTTPHeaderField: "X-App-Launch") }
         if let model { request.setValue(model, forHTTPHeaderField: "X-App-Model") }

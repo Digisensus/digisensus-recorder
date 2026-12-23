@@ -162,7 +162,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func suggestInviting() {
         let account = model.library.account
-        guard InvitePrompt.isDue(signedIn: account.isSignedIn) else { return }
+        guard AppDistribution.current.offersInvites, InvitePrompt.isDue(signedIn: account.isSignedIn) else { return }
         let banner = banner
         let openInvites: () -> Void = { [weak self] in self?.openSettings(.ai) }
         Task {
@@ -192,10 +192,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let permissions = permissions
         BrowserMeetings.markOffered(for: browser)
         banner.show(.init(symbol: "record.circle.fill", tint: .red, title: String(localized: "Recording started"),
-                          detail: String(localized: "Allow website names, so only calls are recorded in \(model.currentCall?.label ?? "")."),
+                          detail: String(localized: "Website names tell calls apart from other pages in \(model.currentCall?.label ?? "")."),
                           detailLines: 3,
                           button: String(localized: "Stop"), action: { if model.isRecording { model.toggle() } },
-                          secondButton: String(localized: "Allow…"),
+                          secondButton: String(localized: "Continue"),
                           secondAction: { permissions.allowWebsiteNames(in: browser) }), for: 20)
     }
 

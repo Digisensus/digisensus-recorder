@@ -435,7 +435,7 @@ struct TrialStatusTests {
     @Test func footerCountsTheTrialDownAndThenAsksToSignIn() {
         let left = status(trial: running)
         #expect(left == .running(callsLeft: 2, of: 3))
-        #expect(left?.title == "Free trial")
+        #expect(left?.title == "Free calls")
         #expect(left?.detail == "2 of 3 calls left · Sign in to keep it free")
         #expect(left?.opensPrompt == false)
 

@@ -1,8 +1,8 @@
 import AppKit
 import Combine
 import CryptoKit
-import IOKit
 #if !APP_STORE
+import IOKit
 import Sparkle
 #endif
 
@@ -18,6 +18,8 @@ enum AppDistribution: String {
     #endif
 
     var updatesItself: Bool { self != .appStore }
+    var asksAboutStatistics: Bool { self == .appStore }
+    var offersInvites: Bool { self != .appStore }
 }
 
 enum AppVersion {
@@ -32,15 +34,27 @@ enum AppVersion {
         if withDevice, let deviceID { request.setValue(deviceID, forHTTPHeaderField: "X-Device-ID") }
     }
 
+    #if APP_STORE
+    static let deviceID: String? = {
+        let account = "installationID"
+        if let saved = Keychain.string(account) { return saved }
+        Keychain.set(oneWay(UUID().uuidString), for: account)
+        return Keychain.string(account)
+    }()
+    #else
     static let deviceID: String? = {
         let service = IOServiceGetMatchingService(kIOMainPortDefault, IOServiceMatching("IOPlatformExpertDevice"))
         guard service != 0 else { return nil }
         defer { IOObjectRelease(service) }
         guard let uuid = IORegistryEntryCreateCFProperty(service, kIOPlatformUUIDKey as CFString, kCFAllocatorDefault, 0)?
             .takeRetainedValue() as? String else { return nil }
-        return SHA256.hash(data: Data("digisensus-recorder-device:\(uuid)".utf8))
-            .map { String(format: "%02x", $0) }.joined()
+        return oneWay(uuid)
     }()
+    #endif
+
+    private static func oneWay(_ id: String) -> String {
+        SHA256.hash(data: Data("digisensus-recorder-device:\(id)".utf8)).map { String(format: "%02x", $0) }.joined()
+    }
 
     static func noteRefusal(status: Int) {
         if status == 426 { NotificationCenter.default.post(name: updateRequired, object: nil) }

@@ -208,12 +208,15 @@ private struct AISettings: View {
                     }
                     DigisensusAccountRows(account: account, form: form)
                 }
-                if account.isSignedIn {
+                if account.isSignedIn, AppDistribution.current.offersInvites {
                     Section("Invite friends") { InviteRows(account: account, form: form) }
                 }
             case .own:
                 OwnServiceSection(library: library, purpose: .transcription, settingsPath: \.transcription)
                 OwnServiceSection(library: library, purpose: .summary, settingsPath: \.summary)
+                Section {
+                    Text(AIService.ownDisclosure).font(.caption).foregroundStyle(.secondary)
+                }
             case .off:
                 Section {
                     Text("Recordings stay audio only and nothing leaves this Mac. Pick a service above whenever you want transcripts, summaries and tags.")
@@ -270,8 +273,14 @@ private struct DigisensusAccountRows: View {
                 .textContentType(.emailAddress)
                 .autocorrectionDisabled()
                 .onSubmit { form.send(to: account) }
-            TextField("Invite code", text: $form.inviteCode, prompt: Text("Optional, from a friend"))
-                .autocorrectionDisabled()
+            if AppDistribution.current.offersInvites {
+                TextField("Invite code", text: $form.inviteCode, prompt: Text("Optional, from a friend"))
+                    .autocorrectionDisabled()
+            }
+            TrialOffer.disclosure
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
             Toggle(isOn: $form.acceptedTerms) {
                 Text(form.hasInviteCode ? "I accept the Terms of Service and the Referral Program Terms"
                                         : "I accept the Terms of Service")
@@ -757,7 +766,7 @@ private struct AdvancedSettings: View {
     @ObservedObject var updates: UpdateController
     @StateObject private var connection = AgentConnection()
     @AppStorage(OnboardingFlow.onceMoreKey) private var introOnNextStart = false
-    @AppStorage(UsageStatistics.sharingKey) private var sharesUsageStatistics = true
+    @AppStorage(UsageStatistics.sharingKey) private var sharesUsageStatistics = UsageStatistics.isSharedAtFirst
 
     var body: some View {
         let command = connection.command(helper: AgentAccess.helperURL.path)
@@ -872,7 +881,11 @@ private struct AdvancedSettings: View {
             Section("Privacy") {
                 Toggle(isOn: $sharesUsageStatistics) {
                     Text("Share usage statistics")
-                    Text("When the app checks for messages, it also sends an identifier derived from this Mac, whether the app just started, the Mac model and chip, your language, the app's language and which AI service you chose. It helps us count how many people use each version. Never your recordings, transcripts, notes or contacts.")
+                    if AppDistribution.current.asksAboutStatistics {
+                        Text(UsageStatistics.sent) + Text(verbatim: " ") + Text(UsageStatistics.neverSent)
+                    } else {
+                        Text("When the app checks for messages, it also sends an identifier derived from this Mac, whether the app just started, the Mac model and chip, your language, the app's language and which AI service you chose. It helps us count how many people use each version. Never your recordings, transcripts, notes or contacts.")
+                    }
                 }
             }
 

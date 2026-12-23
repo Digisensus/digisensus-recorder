@@ -10943,6 +10943,155 @@
         }
       }
     },
+    "Allow website names, so only calls are recorded in %@." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسمح بأسماء المواقع ليقتصر التسجيل في %@ على المكالمات."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Povolte názvy webů, aby se v aplikaci %@ nahrávaly jen hovory."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tillad webstedsnavne, så kun opkald optages i %@."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlauben Sie Website-Namen, damit in %@ nur Anrufe aufgenommen werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite los nombres de los sitios web para que en %@ solo se graben las llamadas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorisez les noms des sites web pour que seuls les appels soient enregistrés dans %@."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש לאפשר שמות אתרים, כדי שרק שיחות יוקלטו ב-%@."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वेबसाइट के नामों की अनुमति दें, ताकि %@ में सिर्फ़ कॉल रिकॉर्ड हों।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Izinkan nama situs web agar hanya panggilan yang direkam di %@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consenti i nomi dei siti web, così in %@ vengono registrate solo le chiamate."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Webサイト名を許可すると、%@では通話だけが録音されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "웹사이트 이름을 허용하면 %@에서 통화만 녹음됩니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leiskite matyti svetainių pavadinimus, kad naršyklėje %@ būtų įrašomi tik skambučiai."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sta websitenamen toe, zodat in %@ alleen gesprekken worden opgenomen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zezwól na nazwy witryn, aby w %@ nagrywane były tylko rozmowy."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permita os nomes dos sites para que só as chamadas sejam gravadas no %@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешите доступ к названиям сайтов, чтобы в %@ записывались только звонки."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tillåt webbplatsnamn, så att bara samtal spelas in i %@."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อนุญาตชื่อเว็บไซต์ เพื่อให้บันทึกเฉพาะการโทรใน %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Web sitesi adlarına izin verin; böylece %@ içinde yalnızca görüşmeler kaydedilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дозвольте доступ до назв сайтів, щоб у %@ записувалися лише дзвінки."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cho phép xem tên trang web để chỉ ghi âm cuộc gọi trong %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许获取网站名称，以便在 %@ 中只录制通话。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允許取得網站名稱，以便在 %@ 中只錄製通話。"
+          }
+        }
+      }
+    },
     "Allowed" : {
       "localizations" : {
         "ar" : {
@@ -11087,6 +11236,155 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已允許"
+          }
+        }
+      }
+    },
+    "Allow…" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السماح…"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Povolit…"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tillad…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlauben …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser…"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אפשר…"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अनुमति दें…"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Izinkan…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consenti…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "許可…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "허용…"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leisti…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sta toe…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zezwól…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешить…"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tillåt…"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อนุญาต…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İzin Ver…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дозволити…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cho phép…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允許…"
           }
         }
       }
@@ -11240,6 +11538,7 @@
       }
     },
     "Always ready in the menu bar." : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -24581,7 +24880,156 @@
         }
       }
     },
+    "Digisensus Recorder lives in your menu bar." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعيش Digisensus Recorder في شريط القائمة."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digisensus Recorder najdete v řádku nabídek."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digisensus Recorder bor i din menulinje."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digisensus Recorder befindet sich in Ihrer Menüleiste."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digisensus Recorder vive en tu barra de menús."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digisensus Recorder se trouve dans votre barre des menus."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digisensus Recorder נמצאת בשורת התפריטים."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digisensus Recorder आपके मेनू बार में रहता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digisensus Recorder ada di bar menu Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digisensus Recorder vive nella barra dei menu."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digisensus Recorderはメニューバーにあります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digisensus Recorder는 메뉴 막대에 있습니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digisensus Recorder veikia meniu juostoje."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digisensus Recorder staat in je menubalk."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digisensus Recorder mieszka na pasku menu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Digisensus Recorder fica na barra de menus."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digisensus Recorder живет в строке меню."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digisensus Recorder finns i menyraden."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digisensus Recorder อยู่ในแถบเมนู"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digisensus Recorder menü çubuğunuzda yaşar."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digisensus Recorder живе на смузі меню."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digisensus Recorder nằm trên thanh menu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digisensus Recorder 位于菜单栏中。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digisensus Recorder 位於選單列中。"
+          }
+        }
+      }
+    },
     "Digisensus Recorder lives in your menu bar. Two last choices:" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -28429,6 +28877,154 @@
         }
       }
     },
+    "Free calls" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مكالمات مجانية"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hovory zdarma"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratis opkald"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratisanrufe"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Llamadas gratis"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appels gratuits"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שיחות חינם"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मुफ़्त कॉल"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Panggilan gratis"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiamate gratuite"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無料通話"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "무료 통화"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nemokami skambučiai"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratis gesprekken"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Darmowe rozmowy"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chamadas grátis"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бесплатные звонки"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratissamtal"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "การโทรฟรี"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ücretsiz görüşmeler"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Безплатні дзвінки"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuộc gọi miễn phí"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免费通话"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免費通話"
+          }
+        }
+      }
+    },
     "Free calls used" : {
       "localizations" : {
         "ar" : {
@@ -29022,6 +29618,7 @@
       }
     },
     "Free trial" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -31687,6 +32284,154 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已聽到你的聲音"
+          }
+        }
+      }
+    },
+    "Helps us test on the Macs and in the languages people really use, so the app works better on yours." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يساعدنا على الاختبار على أجهزة Mac وباللغات التي يستخدمها الناس فعلًا، ليعمل التطبيق بشكل أفضل على جهازك."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pomáhá nám to testovat na Macích a v jazycích, které lidé opravdu používají, aby aplikace na vašem Macu fungovala lépe."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det hjælper os med at teste på de Mac-computere og sprog, folk faktisk bruger, så appen fungerer bedre på din."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das hilft uns, auf den Macs und in den Sprachen zu testen, die wirklich genutzt werden, damit die App auf Ihrem Mac besser läuft."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nos ayuda a hacer pruebas en los Mac y los idiomas que la gente usa de verdad, para que la app funcione mejor en el tuyo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cela nous aide à tester sur les Mac et dans les langues réellement utilisés, pour que l’app fonctionne mieux sur le vôtre."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "זה עוזר לנו לבדוק על מחשבי ה-Mac ובשפות שאנשים באמת משתמשים בהם, כדי שהאפליקציה תעבוד טוב יותר אצלכם."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इससे हमें उन Mac और भाषाओं पर जाँच करने में मदद मिलती है जिनका लोग सच में इस्तेमाल करते हैं, ताकि ऐप आपके Mac पर बेहतर चले।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ini membantu kami menguji pada Mac dan bahasa yang benar-benar digunakan orang, agar app bekerja lebih baik di Mac Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ci aiuta a fare prove sui Mac e nelle lingue che le persone usano davvero, così l'app funziona meglio sul tuo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "実際に使われているMacと言語でテストできるようになり、お使いのMacでAppがより快適に動作します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사람들이 실제로 사용하는 Mac과 언어로 테스트할 수 있어 사용자의 Mac에서 앱이 더 잘 작동합니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tai padeda mums testuoti su tais „Mac“ kompiuteriais ir kalbomis, kuriuos žmonės iš tikrųjų naudoja, kad jūsų „Mac“ programa veiktų geriau."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit helpt ons te testen op de Macs en in de talen die mensen echt gebruiken, zodat de app beter werkt op die van jou."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pomaga nam to testować na Macach i w językach, których ludzie naprawdę używają, aby aplikacja działała lepiej na Twoim."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Isso nos ajuda a testar nos Macs e nos idiomas que as pessoas realmente usam, para o app funcionar melhor no seu."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это помогает нам тестировать на тех Mac и языках, которыми люди действительно пользуются, чтобы приложение лучше работало на вашем."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det hjälper oss att testa på de Mac-datorer och språk som folk verkligen använder, så att appen fungerar bättre på din."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ช่วยให้เราทดสอบบน Mac และภาษาที่ผู้คนใช้จริง เพื่อให้แอปทำงานได้ดีขึ้นบนเครื่องของคุณ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İnsanların gerçekten kullandığı Mac'lerde ve dillerde test yapmamıza yardımcı olur; böylece uygulama sizin Mac'inizde daha iyi çalışır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Це допомагає нам тестувати на тих Mac і мовах, якими люди справді користуються, щоб програма краще працювала на вашому."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Điều này giúp chúng tôi thử nghiệm trên những máy Mac và ngôn ngữ mà mọi người thực sự dùng, để ứng dụng chạy tốt hơn trên máy của bạn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这有助于我们在大家实际使用的 Mac 和语言上进行测试，让 App 在你的 Mac 上运行得更好。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這有助於我們在大家實際使用的 Mac 和語言上進行測試，讓 App 在你的 Mac 上運作得更好。"
           }
         }
       }
@@ -39995,6 +40740,154 @@
         }
       }
     },
+    "Never miss an important conversation because you forgot to press Record. Recording starts with the call and stops when you hang up." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لن تفوتك محادثة مهمة لأنك نسيت الضغط على زر التسجيل. يبدأ التسجيل مع المكالمة ويتوقف عند إنهائها."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neunikne vám důležitý rozhovor jen proto, že jste zapomněli stisknout Nahrávat. Nahrávání začne s hovorem a skončí, když zavěsíte."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gå aldrig glip af en vigtig samtale, fordi du glemte at trykke på Optag. Optagelsen starter med opkaldet og stopper, når du lægger på."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verpassen Sie kein wichtiges Gespräch, weil Sie vergessen haben, auf Aufnehmen zu drücken. Die Aufnahme beginnt mit dem Anruf und endet, wenn Sie auflegen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No te pierdas una conversación importante por olvidar pulsar Grabar. La grabación empieza con la llamada y se detiene cuando cuelgas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne manquez plus une conversation importante parce que vous avez oublié d’appuyer sur Enregistrer. L’enregistrement commence avec l’appel et s’arrête quand vous raccrochez."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא תפספסו שיחה חשובה כי שכחתם ללחוץ על הקלט. ההקלטה מתחילה עם השיחה ונעצרת כשמנתקים."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रिकॉर्ड दबाना भूल जाने से कोई ज़रूरी बातचीत नहीं छूटेगी। रिकॉर्डिंग कॉल के साथ शुरू होती है और फ़ोन रखने पर रुक जाती है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jangan lewatkan percakapan penting karena lupa menekan Rekam. Perekaman dimulai bersama panggilan dan berhenti saat Anda menutup telepon."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non perdere una conversazione importante perché hai dimenticato di premere Registra. La registrazione inizia con la chiamata e si ferma quando riagganci."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「録音」を押し忘れて大事な会話を逃すことがありません。録音は通話とともに始まり、通話を切ると止まります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "녹음 버튼을 누르는 것을 잊어 중요한 대화를 놓치는 일이 없습니다. 녹음은 통화와 함께 시작되고 전화를 끊으면 멈춥니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nepraleisite svarbaus pokalbio vien todėl, kad pamiršote paspausti „Įrašyti“. Įrašymas prasideda kartu su skambučiu ir sustoja, kai padedate ragelį."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mis nooit een belangrijk gesprek omdat je vergat op Neem op te drukken. De opname start met het gesprek en stopt als je ophangt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie stracisz ważnej rozmowy tylko dlatego, że nie naciśnięto przycisku Nagraj. Nagrywanie zaczyna się z rozmową i kończy, gdy się rozłączysz."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não perca uma conversa importante por ter esquecido de pressionar Gravar. A gravação começa com a chamada e para quando você desliga."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы не упустите важный разговор из-за того, что забыли нажать «Запись». Запись начинается вместе со звонком и останавливается, когда вы кладёте трубку."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missa aldrig ett viktigt samtal för att du glömde trycka på Spela in. Inspelningen börjar med samtalet och slutar när du lägger på."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไม่พลาดบทสนทนาสำคัญเพราะลืมกดบันทึก การบันทึกเริ่มพร้อมกับการโทรและหยุดเมื่อคุณวางสาย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaydet'e basmayı unuttuğunuz için önemli bir görüşmeyi kaçırmazsınız. Kayıt görüşmeyle başlar ve kapattığınızda durur."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ви не пропустите важливу розмову через те, що забули натиснути «Запис». Запис починається разом із дзвінком і зупиняється, коли ви кладете слухавку."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không bỏ lỡ cuộc trò chuyện quan trọng chỉ vì quên nhấn Ghi âm. Việc ghi âm bắt đầu cùng cuộc gọi và dừng khi bạn gác máy."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不会因为忘记按“录音”而错过重要对话。录音随通话开始，挂断后停止。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不會因為忘記按「錄音」而錯過重要對話。錄音隨通話開始，掛斷後停止。"
+          }
+        }
+      }
+    },
     "Never record %@" : {
       "localizations" : {
         "ar" : {
@@ -42511,6 +43404,154 @@
         }
       }
     },
+    "No name, email or identifier, and never your recordings, transcripts, notes or contacts." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دون اسم أو بريد إلكتروني أو معرّف، ولا تُرسل أبدًا تسجيلاتك أو نصوصك أو ملاحظاتك أو جهات اتصالك."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žádné jméno, e-mail ani identifikátor a nikdy vaše nahrávky, přepisy, poznámky ani kontakty."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intet navn, ingen e-mail og intet id, og aldrig dine optagelser, udskrifter, noter eller kontakter."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Name, keine E-Mail, keine Kennung und niemals Ihre Aufnahmen, Transkripte, Notizen oder Kontakte."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin nombre, correo ni identificador, y nunca tus grabaciones, transcripciones, notas ni contactos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun nom, e-mail ni identifiant, et jamais vos enregistrements, transcriptions, notes ou contacts."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ללא שם, אימייל או מזהה, ולעולם לא ההקלטות, התמלולים, ההערות או אנשי הקשר שלכם."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोई नाम, ईमेल या पहचानकर्ता नहीं, और आपकी रिकॉर्डिंग, ट्रांसक्रिप्ट, नोट्स या संपर्क कभी नहीं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tanpa nama, email, atau pengenal, dan tidak pernah rekaman, transkrip, catatan, atau kontak Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun nome, email o identificatore, e mai le tue registrazioni, trascrizioni, note o contatti."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名前、メールアドレス、識別子は含まれません。録音、文字起こし、メモ、連絡先を送信することもありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이름, 이메일, 식별자는 포함되지 않으며 녹음, 전사, 메모, 연락처는 절대 보내지 않습니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Be vardo, el. pašto ar identifikatoriaus, ir niekada nesiunčiami jūsų įrašai, transkripcijos, pastabos ar kontaktai."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen naam, e-mailadres of identificatie, en nooit je opnamen, transcripties, notities of contacten."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez imienia, e-maila i identyfikatora, i nigdy Twoje nagrania, transkrypcje, notatki ani kontakty."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem nome, e-mail ou identificador, e nunca suas gravações, transcrições, notas ou contatos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без имени, адреса почты и идентификатора; ваши записи, расшифровки, заметки и контакты не отправляются никогда."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inget namn, ingen e-post och ingen identifierare, och aldrig dina inspelningar, transkriptioner, anteckningar eller kontakter."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไม่มีชื่อ อีเมล หรือตัวระบุ และจะไม่ส่งไฟล์บันทึก บทถอดเสียง โน้ต หรือรายชื่อของคุณ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ad, e-posta veya tanımlayıcı yoktur; kayıtlarınız, dökümleriniz, notlarınız ve kişileriniz asla gönderilmez."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без імені, електронної пошти й ідентифікатора; ваші записи, розшифровки, нотатки й контакти не надсилаються ніколи."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không có tên, email hay mã định danh, và không bao giờ gửi bản ghi âm, bản chép lời, ghi chú hay danh bạ của bạn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不包含姓名、电子邮件或标识符，也绝不发送你的录音、转写、笔记或联系人。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不包含姓名、電子郵件或識別碼，也絕不傳送你的錄音、逐字稿、筆記或聯絡人。"
+          }
+        }
+      }
+    },
     "No password. Open the link on any device and the app signs in by itself." : {
       "localizations" : {
         "ar" : {
@@ -43099,6 +44140,450 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "尚無摘要"
+          }
+        }
+      }
+    },
+    "No, I'll open it myself" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا، سأفتحه بنفسي"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne, otevřu ji sám/sama"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nej, jeg åbner den selv"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nein, ich öffne sie selbst"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No, la abriré yo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non, je l’ouvrirai moi-même"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא, אפתח אותה בעצמי"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नहीं, मैं इसे खुद खोलूँगा/खोलूँगी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak, saya akan membukanya sendiri"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No, la aprirò io"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "いいえ、自分で開く"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아니요, 직접 열겠습니다"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne, atversiu pats (-i)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nee, ik open de app zelf"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie, otworzę ją sam(a)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não, eu mesmo abro"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет, я буду открывать сам(а)"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nej, jag öppnar den själv"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไม่ ฉันจะเปิดเอง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hayır, kendim açarım"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ні, я відкриватиму сам(а)"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không, tôi sẽ tự mở"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "否，我自己打开"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "否，我自己開啟"
+          }
+        }
+      }
+    },
+    "No, I'll press Record myself" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا، سأضغط على التسجيل بنفسي"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne, Nahrávat stisknu sám/sama"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nej, jeg trykker selv på Optag"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nein, ich drücke selbst auf Aufnehmen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No, pulsaré Grabar yo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non, j’appuierai sur Enregistrer"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא, אלחץ על הקלט בעצמי"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नहीं, रिकॉर्ड मैं खुद दबाऊँगा/दबाऊँगी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak, saya akan menekan Rekam sendiri"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No, premerò Registra da me"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "いいえ、自分で録音を押す"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아니요, 직접 녹음을 누르겠습니다"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne, „Įrašyti“ paspausiu pats (-i)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nee, ik druk zelf op Neem op"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie, sam(a) nacisnę Nagraj"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não, eu mesmo pressiono Gravar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет, я буду нажимать «Запись»"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nej, jag trycker själv på Spela in"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไม่ ฉันจะกดบันทึกเอง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hayır, Kaydet'e kendim basarım"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ні, я натискатиму «Запис»"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không, tôi sẽ tự nhấn Ghi âm"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "否，我自己按“录音”"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "否，我自己按「錄音」"
+          }
+        }
+      }
+    },
+    "No, don't share" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا، لا أشارك"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne, nesdílet"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nej, del ikke"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nein, nicht teilen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No, no compartir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non, ne pas partager"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא, לא לשתף"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नहीं, साझा न करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak, jangan bagikan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No, non condividere"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "いいえ、共有しない"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아니요, 공유하지 않습니다"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne, nebendrinti"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nee, niet delen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie, nie udostępniaj"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não, não compartilhar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет, не делиться"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nej, dela inte"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไม่ ไม่แชร์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hayır, paylaşma"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ні, не ділитися"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không, không chia sẻ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "否，不共享"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "否，不分享"
           }
         }
       }
@@ -54203,6 +55688,154 @@
         }
       }
     },
+    "Ready before your first call of the day, with nothing to open or remember." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جاهز قبل أول مكالمة في يومك، دون أن تفتح شيئًا أو تتذكره."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Připraveno před prvním hovorem dne, nic nemusíte otvírat ani si pamatovat."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klar før dagens første opkald, uden noget at åbne eller huske."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereit vor dem ersten Anruf des Tages, ohne dass Sie etwas öffnen oder daran denken müssen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lista antes de tu primera llamada del día, sin nada que abrir ni recordar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prête avant votre premier appel de la journée, sans rien à ouvrir ni à retenir."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מוכנה לפני השיחה הראשונה של היום, בלי לפתוח או לזכור דבר."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दिन के पहले कॉल से पहले तैयार, न कुछ खोलना है, न याद रखना है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siap sebelum panggilan pertama hari itu, tanpa perlu membuka atau mengingat apa pun."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pronta prima della prima chiamata della giornata, senza nulla da aprire o ricordare."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "その日の最初の通話の前に準備完了。何かを開いたり覚えておいたりする必要はありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하루의 첫 통화 전에 준비되며, 열거나 기억할 것이 없습니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pasiruošusi dar prieš pirmą dienos skambutį – nieko nereikia atverti ar prisiminti."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klaar vóór je eerste gesprek van de dag, zonder iets te openen of te onthouden."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gotowa przed pierwszą rozmową dnia, bez otwierania czegokolwiek i pamiętania o tym."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pronto antes da primeira chamada do dia, sem nada para abrir ou lembrar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готово до первого звонка дня: ничего не нужно открывать и помнить."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redo före dagens första samtal, utan något att öppna eller komma ihåg."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "พร้อมก่อนการโทรแรกของวัน โดยไม่ต้องเปิดหรือจำอะไร"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Günün ilk görüşmesinden önce hazır; açmanız veya hatırlamanız gereken bir şey yok."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готово до першого дзвінка дня: нічого не треба відкривати чи пам’ятати."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sẵn sàng trước cuộc gọi đầu tiên trong ngày, không cần mở hay ghi nhớ gì."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在当天第一通通话前就已准备就绪，无需打开或记住任何事情。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在當天第一通通話前就已準備就緒，不必開啟或記住任何事情。"
+          }
+        }
+      }
+    },
     "Recent agent activity (%lld)" : {
       "localizations" : {
         "ar" : {
@@ -54791,6 +56424,154 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "現在錄音並在以後每次都錄音嗎？可以在設定中更改。"
+          }
+        }
+      }
+    },
+    "Record your calls automatically?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تسجيل مكالماتك تلقائيًا؟"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nahrávat hovory automaticky?"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vil du optage dine opkald automatisk?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anrufe automatisch aufnehmen?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Grabar tus llamadas automáticamente?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer vos appels automatiquement ?"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "להקליט את השיחות אוטומטית?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपने कॉल अपने-आप रिकॉर्ड करें?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rekam panggilan Anda secara otomatis?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registrare le chiamate automaticamente?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通話を自動で録音しますか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "통화를 자동으로 녹음할까요?"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Įrašyti skambučius automatiškai?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je gesprekken automatisch opnemen?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nagrywać rozmowy automatycznie?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gravar suas chamadas automaticamente?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Записывать звонки автоматически?"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spela in dina samtal automatiskt?"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "บันทึกการโทรของคุณโดยอัตโนมัติไหม"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Görüşmeleriniz otomatik olarak kaydedilsin mi?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Записувати дзвінки автоматично?"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tự động ghi âm cuộc gọi của bạn?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要自动录制你的通话吗？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要自動錄製你的通話嗎？"
           }
         }
       }
@@ -56419,6 +58200,302 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在錄音 · 手動開始"
+          }
+        }
+      }
+    },
+    "Recordings and transcripts are sent to the servers you choose here, and their own terms apply." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُرسل التسجيلات والنصوص إلى الخوادم التي تختارها هنا، وتسري عليها شروطها الخاصة."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nahrávky a přepisy se odesílají na servery, které zde zvolíte, a platí pro ně jejich vlastní podmínky."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optagelser og udskrifter sendes til de servere, du vælger her, og deres egne vilkår gælder."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufnahmen und Transkripte werden an die Server gesendet, die Sie hier wählen; es gelten deren eigene Bedingungen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las grabaciones y transcripciones se envían a los servidores que elijas aquí, y se aplican sus propias condiciones."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les enregistrements et les transcriptions sont envoyés aux serveurs que vous choisissez ici, et leurs propres conditions s’appliquent."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ההקלטות והתמלולים נשלחים לשרתים שבוחרים כאן, והתנאים שלהם חלים."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रिकॉर्डिंग और ट्रांसक्रिप्ट उन सर्वर पर भेजे जाते हैं जिन्हें आप यहाँ चुनते हैं, और उन पर उनकी अपनी शर्तें लागू होती हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rekaman dan transkrip dikirim ke server yang Anda pilih di sini, dan ketentuan mereka sendiri berlaku."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le registrazioni e le trascrizioni vengono inviate ai server che scegli qui, e si applicano i loro termini."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "録音と文字起こしは、ここで選んだサーバに送信され、そのサーバの規約が適用されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "녹음과 전사는 여기에서 선택한 서버로 전송되며, 해당 서버의 약관이 적용됩니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Įrašai ir transkripcijos siunčiami į čia pasirinktus serverius, ir jiems galioja tų serverių sąlygos."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opnamen en transcripties worden naar de servers gestuurd die je hier kiest, en hun eigen voorwaarden gelden."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nagrania i transkrypcje są wysyłane na wybrane tutaj serwery i obowiązują ich własne warunki."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As gravações e transcrições são enviadas aos servidores que você escolher aqui, e os termos deles se aplicam."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Записи и расшифровки отправляются на выбранные здесь серверы, и действуют их собственные условия."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inspelningar och transkriptioner skickas till de servrar du väljer här, och deras egna villkor gäller."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไฟล์บันทึกและบทถอดเสียงจะถูกส่งไปยังเซิร์ฟเวอร์ที่คุณเลือกที่นี่ และเป็นไปตามข้อกำหนดของเซิร์ฟเวอร์นั้น"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kayıtlar ve dökümler burada seçtiğiniz sunuculara gönderilir ve onların kendi koşulları geçerlidir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Записи та розшифровки надсилаються на вибрані тут сервери, і діють їхні власні умови."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bản ghi âm và bản chép lời được gửi đến máy chủ bạn chọn tại đây, và áp dụng điều khoản riêng của họ."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "录音和转写会发送到你在此处选择的服务器，并适用其自身的条款。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "錄音和逐字稿會傳送到你在此處選擇的伺服器，並適用其自身的條款。"
+          }
+        }
+      }
+    },
+    "Recordings are sent to Digisensus servers. New calls are sent automatically; you can turn that off in Settings." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُرسل التسجيلات إلى خوادم Digisensus. وتُرسل المكالمات الجديدة تلقائيًا، ويمكنك إيقاف ذلك في الإعدادات."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nahrávky se odesílají na servery Digisensus. Nové hovory se odesílají automaticky; můžete to vypnout v Nastavení."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optagelser sendes til Digisensus' servere. Nye opkald sendes automatisk; du kan slå det fra i Indstillinger."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufnahmen werden an die Server von Digisensus gesendet. Neue Anrufe werden automatisch gesendet; das können Sie in den Einstellungen ausschalten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las grabaciones se envían a los servidores de Digisensus. Las llamadas nuevas se envían automáticamente; puedes desactivarlo en Ajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les enregistrements sont envoyés aux serveurs de Digisensus. Les nouveaux appels sont envoyés automatiquement ; vous pouvez désactiver cela dans les Réglages."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ההקלטות נשלחות לשרתי Digisensus. שיחות חדשות נשלחות אוטומטית; אפשר לכבות זאת בהגדרות."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रिकॉर्डिंग Digisensus के सर्वर पर भेजी जाती हैं। नए कॉल अपने-आप भेजे जाते हैं; इसे सेटिंग्ज़ में बंद किया जा सकता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rekaman dikirim ke server Digisensus. Panggilan baru dikirim secara otomatis; Anda dapat mematikannya di Pengaturan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le registrazioni vengono inviate ai server di Digisensus. Le nuove chiamate vengono inviate automaticamente; puoi disattivarlo in Impostazioni."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "録音はDigisensusのサーバに送信されます。新しい通話は自動的に送信されます。設定でオフにできます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "녹음은 Digisensus 서버로 전송됩니다. 새 통화는 자동으로 전송되며, 설정에서 끌 수 있습니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Įrašai siunčiami į „Digisensus“ serverius. Nauji skambučiai siunčiami automatiškai; tai galima išjungti nustatymuose."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opnamen worden naar de servers van Digisensus gestuurd. Nieuwe gesprekken worden automatisch verstuurd; je kunt dat uitzetten in Instellingen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nagrania są wysyłane na serwery Digisensus. Nowe rozmowy są wysyłane automatycznie; możesz to wyłączyć w Ustawieniach."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As gravações são enviadas aos servidores da Digisensus. As novas chamadas são enviadas automaticamente; você pode desativar isso nos Ajustes."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Записи отправляются на серверы Digisensus. Новые звонки отправляются автоматически; это можно отключить в настройках."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inspelningar skickas till Digisensus servrar. Nya samtal skickas automatiskt; du kan stänga av det i Inställningar."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไฟล์บันทึกจะถูกส่งไปยังเซิร์ฟเวอร์ของ Digisensus การโทรใหม่จะถูกส่งโดยอัตโนมัติ คุณปิดได้ในการตั้งค่า"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kayıtlar Digisensus sunucularına gönderilir. Yeni görüşmeler otomatik olarak gönderilir; bunu Ayarlar'dan kapatabilirsiniz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Записи надсилаються на сервери Digisensus. Нові дзвінки надсилаються автоматично; це можна вимкнути в параметрах."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bản ghi âm được gửi đến máy chủ của Digisensus. Cuộc gọi mới được gửi tự động; bạn có thể tắt trong Cài đặt."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "录音会发送到 Digisensus 服务器。新的通话会自动发送；你可以在设置中关闭。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "錄音會傳送到 Digisensus 伺服器。新的通話會自動傳送；你可以在設定中關閉。"
           }
         }
       }
@@ -61455,6 +63532,154 @@
         }
       }
     },
+    "Sent while the app runs: Mac model and chip, macOS and app version, language, country and the AI service you chose." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يُرسل أثناء عمل التطبيق: طراز جهاز Mac ومعالجه، وإصدار macOS والتطبيق، واللغة، والبلد، وخدمة الذكاء الاصطناعي التي اخترتها."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odesílá se, když aplikace běží: model a čip Macu, verze macOS a aplikace, jazyk, země a zvolená služba AI."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sendes, mens appen kører: Mac-model og chip, version af macOS og appen, sprog, land og den AI-tjeneste, du har valgt."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird gesendet, während die App läuft: Mac-Modell und Chip, Version von macOS und App, Sprache, Land und der gewählte KI-Dienst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se envía mientras la app está abierta: modelo y chip del Mac, versión de macOS y de la app, idioma, país y el servicio de IA que elegiste."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyé pendant que l’app est ouverte : modèle et puce du Mac, version de macOS et de l’app, langue, pays et service d’IA choisi."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נשלח בזמן שהאפליקציה פועלת: דגם ה-Mac והשבב, גרסת macOS והאפליקציה, שפה, מדינה ושירות ה-AI שבחרתם."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऐप चलने के दौरान भेजा जाता है: Mac का मॉडल और चिप, macOS और ऐप का संस्करण, भाषा, देश और आपकी चुनी हुई AI सेवा।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dikirim saat app berjalan: model dan chip Mac, versi macOS dan app, bahasa, negara, dan layanan AI yang Anda pilih."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inviato mentre l'app è in esecuzione: modello e chip del Mac, versione di macOS e dell'app, lingua, Paese e servizio AI scelto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appの実行中に送信: Macのモデルとチップ、macOSとAppのバージョン、言語、国、選択したAIサービス。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱이 실행되는 동안 전송: Mac 모델과 칩, macOS 및 앱 버전, 언어, 국가, 선택한 AI 서비스."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siunčiama, kol programa veikia: „Mac“ modelis ir lustas, „macOS“ ir programos versija, kalba, šalis ir pasirinkta DI paslauga."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verstuurd terwijl de app actief is: Mac-model en chip, versie van macOS en de app, taal, land en de gekozen AI-dienst."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wysyłane, gdy aplikacja działa: model i układ Maca, wersja macOS i aplikacji, język, kraj i wybrana usługa AI."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviado enquanto o app está aberto: modelo e chip do Mac, versão do macOS e do app, idioma, país e o serviço de IA escolhido."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправляется, пока приложение работает: модель и чип Mac, версия macOS и приложения, язык, страна и выбранный сервис ИИ."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skickas medan appen körs: Mac-modell och chip, version av macOS och appen, språk, land och den AI-tjänst du valt."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ส่งขณะที่แอปทำงาน: รุ่นและชิปของ Mac เวอร์ชันของ macOS และแอป ภาษา ประเทศ และบริการ AI ที่คุณเลือก"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygulama çalışırken gönderilir: Mac modeli ve çipi, macOS ve uygulama sürümü, dil, ülke ve seçtiğiniz yapay zekâ hizmeti."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Надсилається, поки програма працює: модель і чип Mac, версія macOS і програми, мова, країна та вибраний сервіс ШІ."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gửi khi ứng dụng đang chạy: kiểu máy và chip của Mac, phiên bản macOS và ứng dụng, ngôn ngữ, quốc gia và dịch vụ AI bạn đã chọn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 App 运行时发送：Mac 型号和芯片、macOS 和 App 版本、语言、国家/地区以及所选的 AI 服务。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 App 執行時傳送：Mac 型號和晶片、macOS 和 App 版本、語言、國家/地區以及所選的 AI 服務。"
+          }
+        }
+      }
+    },
     "Server address" : {
       "localizations" : {
         "ar" : {
@@ -63083,6 +65308,154 @@
         }
       }
     },
+    "Share anonymous statistics?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مشاركة إحصاءات مجهولة الهوية؟"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sdílet anonymní statistiky?"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vil du dele anonym statistik?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anonyme Statistiken teilen?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Compartir estadísticas anónimas?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager des statistiques anonymes ?"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לשתף סטטיסטיקה אנונימית?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अनाम आँकड़े साझा करें?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bagikan statistik anonim?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condividere statistiche anonime?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "匿名の統計を共有しますか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "익명 통계를 공유할까요?"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bendrinti anoniminę statistiką?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anonieme statistieken delen?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Udostępniać anonimowe statystyki?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartilhar estatísticas anônimas?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Делиться анонимной статистикой?"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dela anonym statistik?"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แชร์สถิติแบบไม่ระบุตัวตนไหม"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anonim istatistikler paylaşılsın mı?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ділитися анонімною статистикою?"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chia sẻ số liệu thống kê ẩn danh?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要共享匿名统计数据吗？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要分享匿名統計資料嗎？"
+          }
+        }
+      }
+    },
     "Share usage statistics" : {
       "localizations" : {
         "ar" : {
@@ -64263,6 +66636,154 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "下次啟動時顯示歡迎導覽"
+          }
+        }
+      }
+    },
+    "Shows the meeting app, like Zoom or Teams, instead of the browser's name. It also tells calls apart from other websites." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعرض تطبيق الاجتماع، مثل Zoom أو Teams، بدلًا من اسم المتصفح. كما يميّز المكالمات عن المواقع الأخرى."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobrazí aplikaci schůzky, např. Zoom nebo Teams, místo názvu prohlížeče. Také odlišuje hovory od ostatních webů."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viser mødeappen, f.eks. Zoom eller Teams, i stedet for browserens navn. Skelner også opkald fra andre websteder."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt die Meeting-App wie Zoom oder Teams statt des Browsernamens. Unterscheidet außerdem Anrufe von anderen Websites."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muestra la app de reuniones, como Zoom o Teams, en lugar del nombre del navegador. También distingue las llamadas de otros sitios web."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affiche l’app de réunion, comme Zoom ou Teams, au lieu du nom du navigateur. Distingue aussi les appels des autres sites web."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מציג את אפליקציית הפגישות, כמו Zoom או Teams, במקום את שם הדפדפן. בנוסף, מבחין בין שיחות לאתרים אחרים."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ब्राउज़र के नाम की जगह मीटिंग ऐप दिखाता है, जैसे Zoom या Teams। यह कॉल को दूसरी वेबसाइटों से अलग भी पहचानता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menampilkan app rapat, seperti Zoom atau Teams, alih-alih nama browser. Juga membedakan panggilan dari situs web lain."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra l'app della riunione, come Zoom o Teams, invece del nome del browser. Distingue anche le chiamate dagli altri siti web."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ブラウザ名の代わりに、ZoomやTeamsなどの会議App名を表示します。通話とほかのWebサイトの区別にも使用します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "브라우저 이름 대신 Zoom이나 Teams 같은 회의 앱 이름을 표시합니다. 통화와 다른 웹사이트를 구분하는 데에도 사용합니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rodo susitikimo programą, pvz., Zoom ar Teams, o ne naršyklės pavadinimą. Taip pat atskiria skambučius nuo kitų svetainių."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toont de vergaderapp, zoals Zoom of Teams, in plaats van de naam van de browser. Onderscheidt ook gesprekken van andere websites."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokazuje aplikację spotkania, np. Zoom lub Teams, zamiast nazwy przeglądarki. Odróżnia też rozmowy od innych witryn."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra o app da reunião, como Zoom ou Teams, em vez do nome do navegador. Também diferencia chamadas de outros sites."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показывает приложение встречи, например Zoom или Teams, вместо названия браузера. Также отличает звонки от других сайтов."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visar mötesappen, till exempel Zoom eller Teams, i stället för webbläsarens namn. Skiljer också samtal från andra webbplatser."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แสดงแอปประชุม เช่น Zoom หรือ Teams แทนชื่อเบราว์เซอร์ และยังแยกการโทรออกจากเว็บไซต์อื่นด้วย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarayıcının adı yerine Zoom veya Teams gibi toplantı uygulamasını gösterir. Ayrıca görüşmeleri diğer web sitelerinden ayırt eder."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показує програму зустрічі, як-от Zoom чи Teams, замість назви браузера. Також відрізняє дзвінки від інших сайтів."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiện ứng dụng họp, như Zoom hoặc Teams, thay vì tên trình duyệt. Đồng thời phân biệt cuộc gọi với các trang web khác."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示会议 App（如 Zoom 或 Teams）的名称，而非浏览器的名称。还可用于区分通话和其他网站。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顯示會議 App（如 Zoom 或 Teams）的名稱，而非瀏覽器的名稱。也可用於區分通話與其他網站。"
           }
         }
       }
@@ -67227,6 +69748,154 @@
         }
       }
     },
+    "Start automatically with your Mac?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البدء تلقائيًا مع جهاز Mac؟"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spouštět automaticky s Macem?"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start automatisk med din Mac?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch mit Ihrem Mac starten?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Iniciar automáticamente con tu Mac?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Démarrer automatiquement avec votre Mac ?"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "להפעיל אוטומטית עם ה-Mac?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपने Mac के साथ अपने-आप शुरू करें?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mulai otomatis bersama Mac Anda?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avviare automaticamente con il Mac?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Macの起動時に自動で開始しますか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac과 함께 자동으로 시작할까요?"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paleisti automatiškai kartu su „Mac“?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch starten met je Mac?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uruchamiać automatycznie z Makiem?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar automaticamente com o seu Mac?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запускать автоматически вместе с Mac?"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starta automatiskt med din Mac?"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เริ่มทำงานพร้อมกับ Mac ของคุณโดยอัตโนมัติไหม"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac'inizle birlikte otomatik başlasın mı?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запускати автоматично разом із Mac?"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tự động khởi động cùng máy Mac của bạn?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要随 Mac 自动启动吗？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要隨 Mac 自動啟動嗎？"
+          }
+        }
+      }
+    },
     "Start recording (⌘R)" : {
       "localizations" : {
         "ar" : {
@@ -67523,6 +70192,154 @@
         }
       }
     },
+    "Starting is not recording: nothing is recorded until a call you chose to record, or until you press Record." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البدء ليس تسجيلًا: لا يُسجَّل شيء حتى تأتي مكالمة اخترت تسجيلها أو تضغط على زر التسجيل."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spuštění není nahrávání: nic se nenahrává, dokud nepřijde hovor, který chcete nahrávat, nebo dokud nestisknete Nahrávat."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At starte er ikke at optage: intet optages før et opkald, du har valgt at optage, eller før du trykker på Optag."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starten heißt nicht aufnehmen: Es wird nichts aufgenommen, bis ein Anruf kommt, den Sie aufnehmen möchten, oder bis Sie auf Aufnehmen drücken."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar no es grabar: no se graba nada hasta que haya una llamada que hayas elegido grabar o hasta que pulses Grabar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Démarrer n’est pas enregistrer : rien n’est enregistré avant un appel que vous avez choisi d’enregistrer ou avant que vous appuyiez sur Enregistrer."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הפעלה אינה הקלטה: שום דבר לא מוקלט עד שיחה שבחרתם להקליט, או עד שתלחצו על הקלט."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शुरू होना रिकॉर्ड करना नहीं है: जब तक आपका चुना हुआ कॉल न आए या आप रिकॉर्ड न दबाएँ, कुछ भी रिकॉर्ड नहीं होता।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memulai bukan berarti merekam: tidak ada yang direkam sampai ada panggilan yang Anda pilih untuk direkam, atau sampai Anda menekan Rekam."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avviarsi non è registrare: non viene registrato nulla finché non arriva una chiamata che hai scelto di registrare o finché non premi Registra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始しても録音はされません。録音対象に選んだ通話が始まるか、「録音」を押すまで、何も録音されません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시작한다고 녹음되는 것은 아닙니다. 녹음하기로 선택한 통화가 시작되거나 직접 녹음을 누를 때까지 아무것도 녹음되지 않습니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paleidimas nėra įrašymas: niekas neįrašoma, kol neprasideda skambutis, kurį pasirinkote įrašyti, arba kol nepaspaudžiate „Įrašyti“."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starten is geen opnemen: er wordt niets opgenomen tot er een gesprek is dat je wilt opnemen, of tot je op Neem op drukt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uruchomienie to nie nagrywanie: nic nie jest nagrywane, dopóki nie zacznie się rozmowa wybrana do nagrania lub dopóki nie naciśniesz Nagraj."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar não é gravar: nada é gravado até haver uma chamada que você escolheu gravar ou até você pressionar Gravar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запуск — это не запись: ничего не записывается, пока не начнётся выбранный вами для записи звонок или пока вы не нажмёте «Запись»."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Att starta är inte att spela in: inget spelas in förrän ett samtal du valt att spela in, eller förrän du trycker på Spela in."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "การเริ่มทำงานไม่ใช่การบันทึก: จะไม่มีการบันทึกใดๆ จนกว่าจะมีการโทรที่คุณเลือกให้บันทึก หรือจนกว่าคุณจะกดบันทึก"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlamak kaydetmek değildir: kaydedilmesini seçtiğiniz bir görüşme başlayana ya da siz Kaydet'e basana kadar hiçbir şey kaydedilmez."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запуск — це не запис: нічого не записується, доки не почнеться вибраний вами для запису дзвінок або доки ви не натиснете «Запис»."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khởi động không phải là ghi âm: không có gì được ghi cho đến khi có cuộc gọi bạn đã chọn ghi âm, hoặc cho đến khi bạn nhấn Ghi âm."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "启动不等于录音：在你选择录制的通话开始之前，或在你按下“录音”之前，不会录制任何内容。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "啟動不等於錄音：在你選擇錄製的通話開始之前，或在你按下「錄音」之前，不會錄製任何內容。"
+          }
+        }
+      }
+    },
     "Starts and stops with your call" : {
       "localizations" : {
         "ar" : {
@@ -67672,6 +70489,7 @@
       }
     },
     "Starts and stops with your calls. Telling others they're being recorded is up to you." : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -71373,6 +74191,154 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "區分網站"
+          }
+        }
+      }
+    },
+    "Telling others they're being recorded is up to you." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إبلاغ الآخرين بأنهم يُسجَّلون مسؤوليتك."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informovat ostatní, že jsou nahráváni, je na vás."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det er op til dig at fortælle andre, at de bliver optaget."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andere darüber zu informieren, dass sie aufgenommen werden, liegt bei Ihnen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avisar a los demás de que se les graba depende de ti."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "C’est à vous de prévenir les autres qu’ils sont enregistrés."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ליידע אחרים שהם מוקלטים זו האחריות שלכם."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दूसरों को बताना कि उन्हें रिकॉर्ड किया जा रहा है, आपकी ज़िम्मेदारी है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memberi tahu orang lain bahwa mereka direkam adalah tanggung jawab Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avvisare gli altri che vengono registrati spetta a te."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "録音していることを相手に伝えるのは、ご自身の責任です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "상대방에게 녹음 사실을 알리는 것은 사용자의 책임입니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pranešti kitiems, kad jie įrašomi, yra jūsų atsakomybė."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anderen vertellen dat ze worden opgenomen is aan jou."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poinformowanie innych, że są nagrywani, należy do Ciebie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avisar os outros de que estão sendo gravados é com você."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сообщить другим, что их записывают, — ваша ответственность."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det är upp till dig att berätta för andra att de spelas in."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "การแจ้งให้ผู้อื่นทราบว่ากำลังถูกบันทึกเป็นความรับผิดชอบของคุณ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başkalarına kaydedildiklerini bildirmek size aittir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повідомити інших, що їх записують, — ваша відповідальність."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Việc báo cho người khác biết họ đang được ghi âm là trách nhiệm của bạn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "告知对方正在录音由你负责。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "告知對方正在錄音由你負責。"
           }
         }
       }
@@ -87835,6 +90801,154 @@
         }
       }
     },
+    "Website names tell calls apart from other pages in %@." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أسماء المواقع تميّز المكالمات عن الصفحات الأخرى في %@."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Názvy webů odlišují hovory od ostatních stránek v aplikaci %@."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Webstedsnavne skelner opkald fra andre sider i %@."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Website-Namen unterscheiden Anrufe von anderen Seiten in %@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los nombres de los sitios web distinguen las llamadas de otras páginas en %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les noms des sites web distinguent les appels des autres pages dans %@."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שמות האתרים מבחינים בין שיחות לדפים אחרים ב-%@."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वेबसाइट के नाम %@ में कॉल को दूसरे पेजों से अलग पहचानते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nama situs web membedakan panggilan dari halaman lain di %@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I nomi dei siti web distinguono le chiamate dalle altre pagine in %@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Webサイト名により、%@での通話とほかのページを区別します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "웹사이트 이름으로 %@의 통화와 다른 페이지를 구분합니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Svetainių pavadinimai padeda atskirti skambučius nuo kitų puslapių naršyklėje %@."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Websitenamen onderscheiden gesprekken van andere pagina's in %@."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nazwy witryn odróżniają rozmowy od innych stron w %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os nomes dos sites diferenciam as chamadas de outras páginas no %@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Названия сайтов позволяют отличать звонки от других страниц в %@."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Webbplatsnamn skiljer samtal från andra sidor i %@."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ชื่อเว็บไซต์ช่วยแยกการโทรออกจากหน้าอื่นใน %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Web sitesi adları, %@ içindeki görüşmeleri diğer sayfalardan ayırt eder."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Назви сайтів дають змогу відрізняти дзвінки від інших сторінок у %@."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tên trang web giúp phân biệt cuộc gọi với các trang khác trong %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "网站名称可用于区分 %@ 中的通话和其他页面。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "網站名稱可用於區分 %@ 中的通話與其他頁面。"
+          }
+        }
+      }
+    },
     "Welcome to Digisensus Recorder" : {
       "localizations" : {
         "ar" : {
@@ -88723,6 +91837,450 @@
         }
       }
     },
+    "Yes, record my calls" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نعم، سجّل مكالماتي"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ano, nahrávat mé hovory"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja, optag mine opkald"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja, meine Anrufe aufnehmen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sí, grabar mis llamadas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oui, enregistrer mes appels"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כן, להקליט את השיחות שלי"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हाँ, मेरे कॉल रिकॉर्ड करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya, rekam panggilan saya"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sì, registra le mie chiamate"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "はい、通話を録音する"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "예, 통화를 녹음합니다"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taip, įrašyti mano skambučius"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja, neem mijn gesprekken op"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tak, nagrywaj moje rozmowy"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sim, gravar minhas chamadas"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Да, записывать мои звонки"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja, spela in mina samtal"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ใช่ บันทึกการโทรของฉัน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Evet, görüşmelerimi kaydet"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Так, записувати мої дзвінки"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có, ghi âm cuộc gọi của tôi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "是，录制我的通话"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "是，錄製我的通話"
+          }
+        }
+      }
+    },
+    "Yes, share" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نعم، أشارك"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ano, sdílet"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja, del"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja, teilen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sí, compartir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oui, partager"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כן, לשתף"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हाँ, साझा करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya, bagikan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sì, condividi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "はい、共有する"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "예, 공유합니다"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taip, bendrinti"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja, delen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tak, udostępniaj"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sim, compartilhar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Да, делиться"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja, dela"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ใช่ แชร์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Evet, paylaş"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Так, ділитися"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có, chia sẻ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "是，共享"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "是，分享"
+          }
+        }
+      }
+    },
+    "Yes, start with my Mac" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نعم، ابدأ مع جهاز Mac"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ano, spouštět s Macem"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja, start med min Mac"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja, mit meinem Mac starten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sí, iniciar con mi Mac"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oui, démarrer avec mon Mac"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כן, להפעיל עם ה-Mac שלי"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हाँ, मेरे Mac के साथ शुरू करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya, mulai bersama Mac saya"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sì, avvia con il mio Mac"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "はい、Macと一緒に開始する"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "예, Mac과 함께 시작합니다"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taip, paleisti kartu su „Mac“"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja, start met mijn Mac"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tak, uruchamiaj z moim Makiem"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sim, iniciar com o meu Mac"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Да, запускать вместе с Mac"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja, starta med min Mac"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ใช่ เริ่มพร้อมกับ Mac ของฉัน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Evet, Mac'imle başlat"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Так, запускати разом із Mac"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có, khởi động cùng máy Mac của tôi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "是，随我的 Mac 启动"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "是，隨我的 Mac 啟動"
+          }
+        }
+      }
+    },
     "Yesterday, %@" : {
       "localizations" : {
         "ar" : {
@@ -89167,6 +92725,302 @@
         }
       }
     },
+    "You always know: a banner with a Stop button tells you when recording starts, and a red dot stays in the menu bar." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ستعرف دائمًا: يظهر شريط به زر إيقاف عند بدء التسجيل، وتبقى نقطة حمراء في شريط القائمة."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vždy o tom víte: na začátek nahrávání upozorní banner s tlačítkem Zastavit a na řádku nabídek zůstane červená tečka."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du ved det altid: et banner med en Stop-knap fortæller, når optagelsen starter, og en rød prik bliver i menulinjen."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sie wissen immer Bescheid: Ein Banner mit Stopp-Taste zeigt den Beginn der Aufnahme an, und in der Menüleiste bleibt ein roter Punkt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siempre lo sabrás: un aviso con un botón Detener te indica cuándo empieza la grabación, y un punto rojo permanece en la barra de menús."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous le savez toujours : une bannière avec un bouton Arrêter signale le début de l’enregistrement, et un point rouge reste dans la barre des menus."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תמיד תדעו: באנר עם כפתור עצירה מודיע כשההקלטה מתחילה, ונקודה אדומה נשארת בשורת התפריטים."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपको हमेशा पता रहेगा: रिकॉर्डिंग शुरू होने पर रोकने के बटन वाला बैनर दिखता है और मेनू बार में लाल बिंदु बना रहता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anda selalu tahu: banner dengan tombol Berhenti memberi tahu saat perekaman dimulai, dan titik merah tetap ada di bar menu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo sai sempre: un banner con il pulsante per interrompere ti avvisa quando inizia la registrazione, e un punto rosso resta nella barra dei menu."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "いつでもわかります。録音が始まると停止ボタン付きのバナーが表示され、メニューバーに赤い点が表示され続けます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "언제나 알 수 있습니다. 녹음이 시작되면 중단 버튼이 있는 배너가 표시되고, 메뉴 막대에 빨간 점이 계속 표시됩니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visada žinosite: prasidėjus įrašymui parodoma juosta su stabdymo mygtuku, o meniu juostoje lieka raudonas taškas."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je weet het altijd: een banner met een stopknop laat zien wanneer de opname begint, en er blijft een rode stip in de menubalk."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zawsze o tym wiesz: baner z przyciskiem zatrzymania informuje o rozpoczęciu nagrywania, a na pasku menu pozostaje czerwona kropka."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você sempre sabe: um aviso com botão de parar mostra quando a gravação começa, e um ponto vermelho fica na barra de menus."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы всегда в курсе: о начале записи сообщает баннер с кнопкой остановки, а в строке меню остаётся красная точка."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du vet alltid: en banderoll med stoppknapp visar när inspelningen börjar, och en röd prick finns kvar i menyraden."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คุณรู้เสมอ: แบนเนอร์พร้อมปุ่มหยุดจะแจ้งเมื่อเริ่มบันทึก และจุดสีแดงจะอยู่ในแถบเมนูตลอด"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her zaman haberiniz olur: durdurma düğmeli bir bildirim kaydın başladığını gösterir ve menü çubuğunda kırmızı bir nokta kalır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ви завжди знаєте: про початок запису повідомляє банер із кнопкою зупинки, а на смузі меню залишається червона крапка."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn luôn biết: một biểu ngữ có nút dừng cho biết khi nào bắt đầu ghi âm, và một chấm đỏ luôn hiện trên thanh menu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你始终知情：录音开始时会显示带停止按钮的横幅，菜单栏中也会一直显示红点。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你始終知情：錄音開始時會顯示附停止按鈕的橫幅，選單列中也會一直顯示紅點。"
+          }
+        }
+      }
+    },
+    "You can change this any time in Settings." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمكنك تغيير ذلك في أي وقت من الإعدادات."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kdykoli to můžete změnit v Nastavení."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kan altid ændre det i Indstillinger."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sie können das jederzeit in den Einstellungen ändern."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puedes cambiarlo cuando quieras en Ajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous pouvez changer cela à tout moment dans les Réglages."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אפשר לשנות זאת בכל עת בהגדרות."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इसे सेटिंग्ज़ में कभी भी बदला जा सकता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anda dapat mengubahnya kapan saja di Pengaturan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puoi cambiarlo in qualsiasi momento in Impostazioni."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定でいつでも変更できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정에서 언제든지 변경할 수 있습니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tai bet kada galite pakeisti nustatymuose."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je kunt dit altijd wijzigen in Instellingen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Możesz to zmienić w dowolnej chwili w Ustawieniach."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você pode mudar isso a qualquer momento nos Ajustes."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это можно изменить в любой момент в настройках."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kan när som helst ändra detta i Inställningar."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คุณเปลี่ยนได้ทุกเมื่อในการตั้งค่า"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bunu istediğiniz zaman Ayarlar'da değiştirebilirsiniz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Це можна будь-коли змінити в параметрах."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn có thể thay đổi bất cứ lúc nào trong Cài đặt."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你可以随时在设置中更改。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你可以隨時在設定中更改。"
+          }
+        }
+      }
+    },
     "You can switch when the recording ends." : {
       "localizations" : {
         "ar" : {
@@ -89311,6 +93165,154 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "錄音結束後即可切換。"
+          }
+        }
+      }
+    },
+    "You decide which apps: known call apps are recorded, any other app is asked about once, and “Never record” is one click." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أنت من يحدد التطبيقات: تُسجَّل تطبيقات المكالمات المعروفة، ويُسأل عن أي تطبيق آخر مرة واحدة، ومنع التسجيل نهائيًا بنقرة واحدة."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O aplikacích rozhodujete vy: známé aplikace pro hovory se nahrávají, na každou jinou se aplikace jednou zeptá a trvalý zákaz je na jedno kliknutí."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du bestemmer hvilke apps: kendte opkaldsapps optages, enhver anden app spørges der om én gang, og du kan udelukke en app for altid med ét klik."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sie bestimmen, welche Apps: Bekannte Anruf-Apps werden aufgenommen, bei jeder anderen App wird einmal gefragt, und mit einem Klick wird eine App nie aufgenommen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tú decides qué apps: las apps de llamadas conocidas se graban, por cualquier otra se pregunta una vez, y puedes excluir una app para siempre con un clic."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous choisissez les apps : les apps d’appel connues sont enregistrées, la question est posée une fois pour toute autre app, et vous pouvez exclure une app pour toujours en un clic."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אתם מחליטים אילו אפליקציות: אפליקציות שיחה מוכרות מוקלטות, על כל אפליקציה אחרת נשאלת שאלה פעם אחת, ואפשר לחסום אפליקציה לתמיד בלחיצה אחת."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऐप्स आप तय करते हैं: जाने-पहचाने कॉल ऐप्स रिकॉर्ड होते हैं, किसी भी दूसरे ऐप के लिए एक बार पूछा जाता है, और किसी ऐप को हमेशा के लिए रोकना एक क्लिक में होता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anda yang menentukan app-nya: app panggilan yang dikenal direkam, app lain ditanyakan sekali, dan Anda dapat mengecualikan app selamanya dengan satu klik."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decidi tu quali app: le app per chiamate conosciute vengono registrate, per ogni altra app ti viene chiesto una volta, e puoi escludere un'app per sempre con un clic."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "対象のAppはあなたが決めます。既知の通話Appは録音され、それ以外のAppは一度だけ確認し、ワンクリックで今後録音しないように設定できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "어떤 앱을 녹음할지는 직접 정합니다. 알려진 통화 앱은 녹음하고, 다른 앱은 한 번만 물어보며, 클릭 한 번으로 앱을 영구히 제외할 수 있습니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programas renkatės jūs: žinomos skambučių programos įrašomos, dėl kiekvienos kitos paklausiama vieną kartą, o uždrausti programą visam laikui galima vienu spustelėjimu."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jij bepaalt welke apps: bekende bel-apps worden opgenomen, voor elke andere app wordt één keer toestemming gevraagd, en je sluit een app met één klik voorgoed uit."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ty wybierasz aplikacje: znane aplikacje do rozmów są nagrywane, o każdą inną aplikacja pyta raz, a jednym kliknięciem można wykluczyć aplikację na zawsze."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você decide quais apps: os apps de chamada conhecidos são gravados, sobre qualquer outro o app pergunta uma vez, e você exclui um app para sempre com um clique."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приложения выбираете вы: известные приложения для звонков записываются, о любом другом программа спрашивает один раз, а навсегда исключить приложение можно одним нажатием."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du bestämmer vilka appar: kända samtalsappar spelas in, för alla andra appar frågar vi en gång, och du utesluter en app för alltid med ett klick."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คุณเลือกแอปเอง: แอปโทรที่รู้จักจะถูกบันทึก แอปอื่นจะถามหนึ่งครั้ง และคุณยกเว้นแอปได้ถาวรในคลิกเดียว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygulamaları siz seçersiniz: bilinen görüşme uygulamaları kaydedilir, diğer her uygulama bir kez sorulur ve bir uygulamayı tek tıklamayla kalıcı olarak hariç tutabilirsiniz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Програми вибираєте ви: відомі програми для дзвінків записуються, про будь-яку іншу запитуємо один раз, а назавжди виключити програму можна одним клацанням."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn quyết định ứng dụng nào: ứng dụng gọi quen thuộc được ghi âm, mọi ứng dụng khác được hỏi một lần, và bạn có thể loại trừ vĩnh viễn một ứng dụng chỉ bằng một cú nhấp."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由你决定录制哪些 App：已知的通话 App 会录制，其他 App 会询问一次，只需点按一下即可永久排除某个 App。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由你決定錄製哪些 App：已知的通話 App 會錄製，其他 App 會詢問一次，只要按一下即可永久排除某個 App。"
           }
         }
       }
@@ -92869,450 +96871,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "「%@」開始了此錄音。"
-          }
-        }
-      }
-    },
-    "Shows the meeting app, like Zoom or Teams, instead of the browser's name. It also tells calls apart from other websites." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يعرض تطبيق الاجتماع، مثل Zoom أو Teams، بدلًا من اسم المتصفح. كما يميّز المكالمات عن المواقع الأخرى."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zobrazí aplikaci schůzky, např. Zoom nebo Teams, místo názvu prohlížeče. Také odlišuje hovory od ostatních webů."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Viser mødeappen, f.eks. Zoom eller Teams, i stedet for browserens navn. Skelner også opkald fra andre websteder."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zeigt die Meeting-App wie Zoom oder Teams statt des Browsernamens. Unterscheidet außerdem Anrufe von anderen Websites."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Muestra la app de reuniones, como Zoom o Teams, en lugar del nombre del navegador. También distingue las llamadas de otros sitios web."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Affiche l’app de réunion, comme Zoom ou Teams, au lieu du nom du navigateur. Distingue aussi les appels des autres sites web."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "מציג את אפליקציית הפגישות, כמו Zoom או Teams, במקום את שם הדפדפן. בנוסף, מבחין בין שיחות לאתרים אחרים."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ब्राउज़र के नाम की जगह मीटिंग ऐप दिखाता है, जैसे Zoom या Teams। यह कॉल को दूसरी वेबसाइटों से अलग भी पहचानता है।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Menampilkan app rapat, seperti Zoom atau Teams, alih-alih nama browser. Juga membedakan panggilan dari situs web lain."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostra l'app della riunione, come Zoom o Teams, invece del nome del browser. Distingue anche le chiamate dagli altri siti web."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ブラウザ名の代わりに、ZoomやTeamsなどの会議App名を表示します。通話とほかのWebサイトの区別にも使用します。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "브라우저 이름 대신 Zoom이나 Teams 같은 회의 앱 이름을 표시합니다. 통화와 다른 웹사이트를 구분하는 데에도 사용합니다."
-          }
-        },
-        "lt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rodo susitikimo programą, pvz., Zoom ar Teams, o ne naršyklės pavadinimą. Taip pat atskiria skambučius nuo kitų svetainių."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toont de vergaderapp, zoals Zoom of Teams, in plaats van de naam van de browser. Onderscheidt ook gesprekken van andere websites."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pokazuje aplikację spotkania, np. Zoom lub Teams, zamiast nazwy przeglądarki. Odróżnia też rozmowy od innych witryn."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostra o app da reunião, como Zoom ou Teams, em vez do nome do navegador. Também diferencia chamadas de outros sites."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Показывает приложение встречи, например Zoom или Teams, вместо названия браузера. Также отличает звонки от других сайтов."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Visar mötesappen, till exempel Zoom eller Teams, i stället för webbläsarens namn. Skiljer också samtal från andra webbplatser."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "แสดงแอปประชุม เช่น Zoom หรือ Teams แทนชื่อเบราว์เซอร์ และยังแยกการโทรออกจากเว็บไซต์อื่นด้วย"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tarayıcının adı yerine Zoom veya Teams gibi toplantı uygulamasını gösterir. Ayrıca görüşmeleri diğer web sitelerinden ayırt eder."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Показує програму зустрічі, як-от Zoom чи Teams, замість назви браузера. Також відрізняє дзвінки від інших сайтів."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hiện ứng dụng họp, như Zoom hoặc Teams, thay vì tên trình duyệt. Đồng thời phân biệt cuộc gọi với các trang web khác."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "显示会议 App（如 Zoom 或 Teams）的名称，而非浏览器的名称。还可用于区分通话和其他网站。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "顯示會議 App（如 Zoom 或 Teams）的名稱，而非瀏覽器的名稱。也可用於區分通話與其他網站。"
-          }
-        }
-      }
-    },
-    "Allow website names, so only calls are recorded in %@." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اسمح بأسماء المواقع ليقتصر التسجيل في %@ على المكالمات."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Povolte názvy webů, aby se v aplikaci %@ nahrávaly jen hovory."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tillad webstedsnavne, så kun opkald optages i %@."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erlauben Sie Website-Namen, damit in %@ nur Anrufe aufgenommen werden."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permite los nombres de los sitios web para que en %@ solo se graben las llamadas."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autorisez les noms des sites web pour que seuls les appels soient enregistrés dans %@."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "יש לאפשר שמות אתרים, כדי שרק שיחות יוקלטו ב-%@."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "वेबसाइट के नामों की अनुमति दें, ताकि %@ में सिर्फ़ कॉल रिकॉर्ड हों।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Izinkan nama situs web agar hanya panggilan yang direkam di %@."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Consenti i nomi dei siti web, così in %@ vengono registrate solo le chiamate."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Webサイト名を許可すると、%@では通話だけが録音されます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "웹사이트 이름을 허용하면 %@에서 통화만 녹음됩니다."
-          }
-        },
-        "lt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Leiskite matyti svetainių pavadinimus, kad naršyklėje %@ būtų įrašomi tik skambučiai."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sta websitenamen toe, zodat in %@ alleen gesprekken worden opgenomen."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zezwól na nazwy witryn, aby w %@ nagrywane były tylko rozmowy."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permita os nomes dos sites para que só as chamadas sejam gravadas no %@."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Разрешите доступ к названиям сайтов, чтобы в %@ записывались только звонки."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tillåt webbplatsnamn, så att bara samtal spelas in i %@."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "อนุญาตชื่อเว็บไซต์ เพื่อให้บันทึกเฉพาะการโทรใน %@"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Web sitesi adlarına izin verin; böylece %@ içinde yalnızca görüşmeler kaydedilir."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Дозвольте доступ до назв сайтів, щоб у %@ записувалися лише дзвінки."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cho phép xem tên trang web để chỉ ghi âm cuộc gọi trong %@."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "允许获取网站名称，以便在 %@ 中只录制通话。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "允許取得網站名稱，以便在 %@ 中只錄製通話。"
-          }
-        }
-      }
-    },
-    "Allow…" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "السماح…"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Povolit…"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tillad…"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erlauben …"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permitir…"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autoriser…"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "אפשר…"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "अनुमति दें…"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Izinkan…"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Consenti…"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "許可…"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "허용…"
-          }
-        },
-        "lt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Leisti…"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sta toe…"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zezwól…"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permitir…"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Разрешить…"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tillåt…"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "อนุญาต…"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "İzin Ver…"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Дозволити…"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cho phép…"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "允许…"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "允許…"
           }
         }
       }

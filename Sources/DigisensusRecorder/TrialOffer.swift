@@ -11,6 +11,9 @@ enum TrialOffer {
 
     static let lead: LocalizedStringResource = "Try it on your first 3 calls. No sign-up, no email."
     static let privacy: LocalizedStringResource = "Private: your recording is deleted as soon as the transcript is ready. It is never used to train AI models, never sold and never used for advertising. Servers in the EU."
+    static let upload: LocalizedStringResource = "Recordings are sent to Digisensus servers. New calls are sent automatically; you can turn that off in Settings."
+
+    static var disclosure: Text { Text(upload) + Text(verbatim: " ") + Text(privacy) }
 
     static func isDue(offered: Bool, callsWaiting: Int, isRecording: Bool, isOnboarding: Bool,
                       in defaults: UserDefaults = .standard) -> Bool {
@@ -48,7 +51,7 @@ enum TrialStatus: Equatable {
         switch self {
         case .offer(let callsWaiting) where callsWaiting > 0: return String(localized: "\(callsWaiting) calls waiting for a transcript")
         case .offer: return String(localized: "Transcripts and summaries, free")
-        case .running: return String(localized: "Free trial")
+        case .running: return String(localized: "Free calls")
         case .ended: return String(localized: "Free calls used")
         }
     }
@@ -147,6 +150,7 @@ struct TrialPromptView: View {
                 if !hasEnded {
                     Benefit(symbol: "gift", text: "Free afterwards too: sign in with your email for up to 3 hours of transcripts a day")
                 }
+                Benefit(symbol: "arrow.up.circle", text: TrialOffer.upload)
                 Benefit(symbol: "lock.shield", text: TrialOffer.privacy)
             }
             .padding(18)

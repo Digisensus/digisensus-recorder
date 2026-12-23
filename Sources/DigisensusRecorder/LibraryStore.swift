@@ -908,6 +908,8 @@ enum AIService: String, CaseIterable, Identifiable {
     case digisensus, own, off
     var id: String { rawValue }
 
+    static let ownDisclosure: LocalizedStringResource = "Recordings and transcripts are sent to the servers you choose here, and their own terms apply."
+
     var label: String {
         switch self {
         case .digisensus: return String(localized: "Digisensus FREE")
