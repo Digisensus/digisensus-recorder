@@ -47,9 +47,9 @@
         <string>zh-Hant</string>
     </array>
     <key>CFBundleShortVersionString</key>
-    <string>1.7.1</string>
+    <string>1.7.2</string>
     <key>CFBundleVersion</key>
-    <string>118</string>
+    <string>119</string>
     <key>LSMinimumSystemVersion</key>
     <string>15.0</string>
     <!-- Over-the-air updates (Sparkle). The feed address comes from the app (it follows the
