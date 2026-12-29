@@ -166,7 +166,7 @@ final class OwnServiceURLProtocol: URLProtocol {
     @Test func ownServerTranscribesEachChannelWithoutTheAgentChannelField() async throws {
         let file = FileManager.default.temporaryDirectory.appendingPathComponent("own-\(UUID().uuidString).ogg")
         defer { try? FileManager.default.removeItem(at: file) }
-        let encoder = try OggOpusEncoder(url: file, channels: 2, bitrate: RecordingFile.opusBitrate)
+        let encoder = try OggOpusEncoder(url: file, channels: 2, bitrate: 64_000)
         try [Float](repeating: 0, count: 48_000 * 2).withUnsafeBufferPointer { try encoder.append($0) }
         try encoder.finish()
 
@@ -192,7 +192,7 @@ final class OwnServiceURLProtocol: URLProtocol {
     @Test func digisensusGetsNoServiceSwitchesFromTheApp() async throws {
         let file = FileManager.default.temporaryDirectory.appendingPathComponent("speakers-\(UUID().uuidString).ogg")
         defer { try? FileManager.default.removeItem(at: file) }
-        let encoder = try OggOpusEncoder(url: file, channels: 2, bitrate: RecordingFile.opusBitrate)
+        let encoder = try OggOpusEncoder(url: file, channels: 2, bitrate: 64_000)
         try [Float](repeating: 0, count: 48_000 * 2).withUnsafeBufferPointer { try encoder.append($0) }
         try encoder.finish()
 
@@ -207,5 +207,80 @@ final class OwnServiceURLProtocol: URLProtocol {
         let body = String(decoding: try #require(OwnServiceURLProtocol.requests.first).body.prefix(4096), as: UTF8.self)
         #expect(!body.contains("diarize") && !body.contains("agent_channel"))
         #expect(result.turns.map(\.speaker) == [0])
+    }
+
+    @Test(arguments: [100_000, 10_000_000])
+    func digisensusGetsASmallerCopyOnlyWhenTheRecordingIsTooLarge(_ largestUpload: Int) async throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent("large-\(UUID().uuidString).ogg")
+        defer { try? FileManager.default.removeItem(at: file) }
+        let encoder = try OggOpusEncoder(url: file, channels: 2, bitrate: 256_000)
+        let noise = (0..<48_000 * 2 * 10).map { _ in Float.random(in: -0.2...0.2) }
+        try noise.withUnsafeBufferPointer { try encoder.append($0) }
+        try encoder.finish()
+        let recording = try Data(contentsOf: file)
+        #expect(recording.count > 200_000)
+
+        var settings = TranscriptionSettings()
+        settings.server = "https://recorder.example/v1"
+        OwnServiceURLProtocol.requests = []
+        OwnServiceURLProtocol.answers = [(202, #"{"id":"j1","status":"running"}"#)]
+        let client = TranscriptionClient(settings: settings, session: OwnServiceURLProtocol.session, largestUpload: largestUpload)
+        _ = try await client.submit(file)
+
+        let body = try #require(OwnServiceURLProtocol.requests.first).body
+        let fits = recording.count <= largestUpload
+        #expect((body.range(of: recording) != nil) == fits)
+        #expect(body.count < largestUpload + 2_000)
+        #expect(body.count > min(recording.count, largestUpload) / 2, "the copy uses most of the room there is")
+        #expect(try Data(contentsOf: file) == recording, "the recording itself is untouched")
+    }
+
+    private static func noise(seconds: Int) throws -> URL {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent("noise-\(UUID().uuidString).ogg")
+        let encoder = try OggOpusEncoder(url: file, channels: 2, bitrate: 256_000)
+        let samples = (0..<48_000 * 2 * seconds).map { _ in Float.random(in: -0.2...0.2) }
+        try samples.withUnsafeBufferPointer { try encoder.append($0) }
+        try encoder.finish()
+        return file
+    }
+
+    private static func digisensusClient(largestUpload: Int) -> TranscriptionClient {
+        var settings = TranscriptionSettings()
+        settings.server = "https://recorder.example/v1"
+        OwnServiceURLProtocol.requests = []
+        OwnServiceURLProtocol.answers = [(202, #"{"id":"j1","status":"running"}"#)]
+        return TranscriptionClient(settings: settings, session: OwnServiceURLProtocol.session, largestUpload: largestUpload)
+    }
+
+    @Test func aRecordingThatCannotFitIsNotSent() async throws {
+        let file = try Self.noise(seconds: 5)
+        defer { try? FileManager.default.removeItem(at: file) }
+        let client = Self.digisensusClient(largestUpload: 5_000)
+        await #expect { _ = try await client.submit(file) } throws: { error in
+            if case TranscriptionError.tooLarge(limit: 5_000) = error { true } else { false }
+        }
+        #expect(OwnServiceURLProtocol.requests.isEmpty)
+    }
+
+    @Test func aLargeFileThatCannotBeReadIsNotSent() async throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent("broken-\(UUID().uuidString).ogg")
+        defer { try? FileManager.default.removeItem(at: file) }
+        try Data(count: 20_000).write(to: file)
+        let client = Self.digisensusClient(largestUpload: 5_000)
+        await #expect(throws: TranscriptionError.self) { _ = try await client.submit(file) }
+        #expect(OwnServiceURLProtocol.requests.isEmpty)
+    }
+
+    @Test func aCancelledUploadStopsConvertingAndSendsNothing() async throws {
+        let file = try Self.noise(seconds: 5)
+        defer { try? FileManager.default.removeItem(at: file) }
+        let client = Self.digisensusClient(largestUpload: 50_000)
+        let upload = Task {
+            while !Task.isCancelled { await Task.yield() }
+            return try await client.submit(file)
+        }
+        upload.cancel()
+        await #expect(throws: CancellationError.self) { _ = try await upload.value }
+        #expect(OwnServiceURLProtocol.requests.isEmpty)
     }
 }

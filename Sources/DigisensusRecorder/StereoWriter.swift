@@ -6,9 +6,6 @@ enum RecordingFile {
     static let captureSuffix = ".capture.caf"
     private static let captureSuffixes = [captureSuffix, ".capture.flac"]
 
-    static let opusBitrate = 24_000
-    static let monoOpusBitrate = opusBitrate / 2
-
     static func captureURL(for recording: URL) -> URL {
         recording.deletingPathExtension().appendingPathExtension("capture").appendingPathExtension("caf")
     }
@@ -48,7 +45,7 @@ enum RecordingFile {
         ]
     }
 
-    static func encodeOpus(from source: URL, to destination: URL, duration: Double? = nil) -> Bool {
+    static func encodeOpus(from source: URL, to destination: URL, bitrate: Int, duration: Double? = nil) -> Bool {
         let partial = partialURL(for: destination)
         var encoded = 0
         do {
@@ -61,7 +58,7 @@ enum RecordingFile {
                 Log.write("opus encode: \(source.lastPathComponent) has no audio")
                 return false
             }
-            let encoder = try OggOpusEncoder(url: partial, channels: channels, bitrate: opusBitrate)
+            let encoder = try OggOpusEncoder(url: partial, channels: channels, bitrate: bitrate)
             var remaining = duration.map { Int(($0 * OggOpusEncoder.sampleRate).rounded()) } ?? Int.max
             var interleaved: [Float] = []
             while remaining > 0, file.framePosition < file.length {

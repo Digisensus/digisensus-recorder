@@ -10,7 +10,7 @@ struct OggOpusTests {
         let frames = 72_000
         var interleaved = [Float](repeating: 0, count: frames * 2)
         for frame in 0..<frames { interleaved[frame * 2] = 0.5 * sin(Float(frame) * 2 * .pi * 440 / 48_000) }
-        let encoder = try OggOpusEncoder(url: url, channels: 2, bitrate: RecordingFile.opusBitrate)
+        let encoder = try OggOpusEncoder(url: url, channels: 2, bitrate: 64_000)
         try interleaved.withUnsafeBufferPointer { try encoder.append($0) }
         try encoder.finish()
 
@@ -31,6 +31,12 @@ struct OggOpusTests {
         #expect(decodedFrames == frames)
         #expect(leftEnergy > 1000)
         #expect(rightEnergy < leftEnergy / 1000, "the silent channel stays silent: no coupling between the sides")
+    }
+
+    @Test(arguments: [0, 9, 255]) func refusesChannelCountsItCannotEncode(_ channels: Int) {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("channels-\(UUID().uuidString).ogg")
+        #expect(throws: OggOpusError.self) { try OggOpusEncoder(url: url, channels: channels, bitrate: 64_000) }
+        #expect(!FileManager.default.fileExists(atPath: url.path))
     }
 
     @Test func rejectsAFileThatIsNotOggOpus() throws {

@@ -50,6 +50,7 @@ private struct GeneralSettings: View {
     @ObservedObject var library: LibraryStore
     @ObservedObject var permissions: Permissions
     @AppStorage("showInDock") private var showInDock = true
+    @AppStorage(RecordingBitrate.key) private var bitrate = RecordingBitrate.standard
     @State private var appLanguage = AppLanguage.chosen
 
     var body: some View {
@@ -82,6 +83,12 @@ private struct GeneralSettings: View {
                     Toggle(isOn: $model.cleanUpAudio) {
                         Text("Clean up audio")
                         Text("Evens out both voices and removes echo when you're not using headphones.")
+                    }
+                    Picker(selection: $bitrate) {
+                        ForEach(RecordingBitrate.choices, id: \.self) { Text(verbatim: "\($0) kbps").tag($0) }
+                    } label: {
+                        Text("Audio bitrate")
+                        Text("About \(RecordingBitrate.megabytesPerHour(bitrate)) MB per hour. A higher bitrate sounds better and takes more space.")
                     }
                 }
                 .disabled(model.isRecording)
@@ -152,7 +159,7 @@ private struct GeneralSettings: View {
         let recordings = library.recordings
         let bytes = recordings.reduce(Int64(0)) { $0 + $1.sizeBytes }
         let size = ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
-        return String(localized: "Ogg Opus, under 11 MB per hour") + " · " + String(localized: "\(recordings.count) recordings") + ", " + size
+        return "Ogg Opus · " + String(localized: "\(recordings.count) recordings") + ", " + size
     }
 }
 

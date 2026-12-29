@@ -36,7 +36,7 @@ final class OggOpusEncoder {
     private var finished = false
 
     init(url: URL, channels: Int, bitrate: Int) throws {
-        precondition(channels >= 1 && channels <= 8)
+        guard (1...8).contains(channels) else { throw OggOpusError.unsupported("\(channels) channels") }
         self.channels = channels
         let mapping = (0..<channels).map(UInt8.init)
         var status: Int32 = 0
@@ -48,7 +48,6 @@ final class OggOpusEncoder {
         copus_ms_encoder_set_vbr(encoder, 1)
         copus_ms_encoder_set_signal_voice(encoder)
         copus_ms_encoder_set_complexity(encoder, 10)
-        copus_ms_encoder_set_max_bandwidth_wideband(encoder)
         var lookahead: Int32 = 0
         copus_ms_encoder_get_lookahead(encoder, &lookahead)
         preSkip = Int(lookahead)

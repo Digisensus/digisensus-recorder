@@ -454,7 +454,8 @@ final class RecorderModel: ObservableObject {
             var recovered: [URL] = []
             for capture in files where RecordingFile.isCapture(capture) {
                 let recording = RecordingFile.recordingURL(forCapture: capture)
-                let saved = RecordingFile.encodeOpus(from: capture, to: recording)
+                let saved = RecordingFile.encodeOpus(from: capture, to: recording,
+                                                     bitrate: RecordingBitrate.chosen * 1000)
                 if saved {
                     try? FileManager.default.removeItem(at: capture)
                     recovered.append(recording)
@@ -480,7 +481,8 @@ final class RecorderModel: ObservableObject {
     }
 
     private nonisolated static func finishEncode(_ pending: PendingEncode) -> Bool {
-        let encoded = RecordingFile.encodeOpus(from: pending.capture, to: pending.final, duration: pending.keep)
+        let encoded = RecordingFile.encodeOpus(from: pending.capture, to: pending.final,
+                                               bitrate: RecordingBitrate.chosen * 1000, duration: pending.keep)
         Log.write("opus encode \(pending.final.lastPathComponent): \(encoded ? "ok" : "FAILED")"
             + (pending.keep.map { String(format: ", trimmed to %.1f s", $0) } ?? ""))
         if encoded { try? FileManager.default.removeItem(at: pending.capture) }

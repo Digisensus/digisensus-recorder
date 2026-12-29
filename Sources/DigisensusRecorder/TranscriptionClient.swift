@@ -31,10 +31,13 @@ enum TranscriptionError: LocalizedError {
     case unreadableResponse
     case unsplittable(String)
     case trialEnded(String)
+    case tooLarge(limit: Int)
 
     var errorDescription: String? {
         switch self {
         case .trialEnded(let detail): return detail
+        case .tooLarge(let limit):
+            return String(localized: "This recording is too large to transcribe. The limit is \(limit / 1_000_000) MB.")
         case .badServerURL: return String(localized: "The transcription server address isn't a valid URL.")
         case .server(let code, let detail) where AIProvider.explainsRefusal(status: code): return detail
         case .server(let code, let detail): return String(localized: "The transcription server answered \(code): \(detail)")
@@ -46,8 +49,13 @@ enum TranscriptionError: LocalizedError {
 }
 
 struct TranscriptionClient {
+    private static let lowestUploadBitrate = 24_000
+    private static let digisensusChannelBitrate = 32_000
+    private static let ownServerChannelBitrate = 12_000
+
     let settings: TranscriptionSettings
     var session: URLSession = .app
+    var largestUpload = 95_000_000
 
     struct Job: Equatable {
         let id: String
@@ -134,7 +142,7 @@ struct TranscriptionClient {
         var turns: [TranscriptionResult.Turn] = []
         var language = Self.language(in: response)
         for (index, channel) in [TranscriptSegment.Channel.them, .me].enumerated() {
-            let mono = try Self.extractChannel(index, of: file)
+            let mono = try Self.extractChannel(index, of: file, bitrate: channelBitrate)
             defer { try? FileManager.default.removeItem(at: mono) }
             let answer = try await transcribeMono(mono)
             language = language ?? Self.language(in: answer)
@@ -176,10 +184,14 @@ struct TranscriptionClient {
                       "timestamp_granularities[]": "segment"]
         if !settings.language.isEmpty { fields["language"] = settings.language }
 
+        let copy = try copyThatFits(file)
+        defer { if let copy { try? FileManager.default.removeItem(at: copy) } }
+        try Task.checkCancellation()
+
         let boundary = "digisensus-recorder-\(UUID().uuidString)"
         let body = FileManager.default.temporaryDirectory.appendingPathComponent("\(boundary).multipart")
         defer { try? FileManager.default.removeItem(at: body) }
-        try Self.writeMultipart(to: body, boundary: boundary, fields: fields, file: file)
+        try Self.writeMultipart(to: body, boundary: boundary, fields: fields, file: copy ?? file)
 
         var request = URLRequest(url: url, timeoutInterval: 3600)
         request.httpMethod = "POST"
@@ -199,6 +211,53 @@ struct TranscriptionClient {
             throw TranscriptionError.unreadableResponse
         }
         return (status, json)
+    }
+
+    private var channelBitrate: Int {
+        settings.provider == .digisensus ? Self.digisensusChannelBitrate : Self.ownServerChannelBitrate
+    }
+
+    private func copyThatFits(_ file: URL) throws -> URL? {
+        guard settings.provider == .digisensus, Self.size(of: file) > largestUpload else { return nil }
+        guard let duration = OggOpusDecoder.duration(of: file), duration > 0 else {
+            throw TranscriptionError.tooLarge(limit: largestUpload)
+        }
+        var bitrate = max(Self.lowestUploadBitrate, Int(Double(largestUpload) * 8 / duration * 0.9))
+        while true {
+            let copy = try Self.copy(of: file, bitrate: bitrate)
+            let size = Self.size(of: copy)
+            if size <= largestUpload {
+                Log.write("uploading a \(bitrate / 1000) kbps copy of \(file.lastPathComponent), \(size) bytes")
+                return copy
+            }
+            try? FileManager.default.removeItem(at: copy)
+            guard bitrate > Self.lowestUploadBitrate else { throw TranscriptionError.tooLarge(limit: largestUpload) }
+            bitrate = max(Self.lowestUploadBitrate, Int(Double(bitrate) * Double(largestUpload) / Double(size) * 0.9))
+        }
+    }
+
+    private static func size(of file: URL) -> Int {
+        (try? FileManager.default.attributesOfItem(atPath: file.path)[.size] as? Int) ?? 0
+    }
+
+    private static func copy(of file: URL, bitrate: Int) throws -> URL {
+        let output = FileManager.default.temporaryDirectory
+            .appendingPathComponent("digisensus-recorder-upload-\(UUID().uuidString).\(RecordingFile.fileExtension)")
+        do {
+            var encoder: OggOpusEncoder?
+            try OggOpusDecoder.decode(file) { samples, frames in
+                try Task.checkCancellation()
+                let current = try encoder ?? OggOpusEncoder(url: output, channels: samples.count / frames, bitrate: bitrate)
+                encoder = current
+                try current.append(samples)
+            }
+            guard let encoder else { throw OggOpusError.notOggOpus }
+            try encoder.finish()
+        } catch {
+            try? FileManager.default.removeItem(at: output)
+            throw error
+        }
+        return output
     }
 
     private static func writeMultipart(to url: URL, boundary: String, fields: [String: String], file: URL) throws {
@@ -289,11 +348,11 @@ struct TranscriptionClient {
         return .init(channel: channel, start: start, end: item["end"] as? Double ?? start, text: text)
     }
 
-    private static func extractChannel(_ index: Int, of file: URL) throws -> URL {
+    private static func extractChannel(_ index: Int, of file: URL, bitrate: Int) throws -> URL {
         let output = FileManager.default.temporaryDirectory
             .appendingPathComponent("digisensus-recorder-channel\(index)-\(UUID().uuidString).\(RecordingFile.fileExtension)")
         do {
-            let encoder = try OggOpusEncoder(url: output, channels: 1, bitrate: RecordingFile.monoOpusBitrate)
+            let encoder = try OggOpusEncoder(url: output, channels: 1, bitrate: bitrate)
             var mono: [Float] = []
             try OggOpusDecoder.decode(file) { samples, frames in
                 let channels = samples.count / frames
