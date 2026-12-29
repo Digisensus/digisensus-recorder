@@ -6,6 +6,10 @@ struct Recording: Codable, Identifiable, Equatable, FetchableRecord, MutablePers
         case none, pending, done, failed
     }
 
+    enum SubmissionStatus: String, Codable {
+        case none, pending, done, failed
+    }
+
     var id: Int64?
     var fileName: String
     var startedAt: Date
@@ -33,6 +37,10 @@ struct Recording: Codable, Identifiable, Equatable, FetchableRecord, MutablePers
     var transcriptJobID: String?
     var transcriptJobStartedAt: Date?
     var transcriptJobPolls: Int = 0
+    var submissionStatus: SubmissionStatus = .none
+    var submittedAt: Date?
+    var submissionError: String?
+    var submissionKey: String?
 
     static let databaseTableName = "recording"
 
@@ -206,6 +214,15 @@ final class AppDatabase {
                 t.add(column: "speakers", .jsonText)
             }
         }
+
+        migrator.registerMigration("v9 submissions") { db in
+            try db.alter(table: "recording") { t in
+                t.add(column: "submissionStatus", .text).notNull().defaults(to: "none")
+                t.add(column: "submittedAt", .datetime)
+                t.add(column: "submissionError", .text)
+                t.add(column: "submissionKey", .text)
+            }
+        }
         return migrator
     }
 }
@@ -244,6 +261,38 @@ extension AppDatabase {
             recording.title = title
             recording.notes = notes
             try recording.update(db)
+        }
+    }
+
+    func startSubmission(recordingID: Int64) throws -> String? {
+        try writer.write { db in
+            guard var recording = try Recording.fetchOne(db, key: recordingID) else { return nil }
+            let key = recording.submissionStatus == .done ? UUID().uuidString : recording.submissionKey ?? UUID().uuidString
+            recording.submissionStatus = .pending
+            recording.submissionError = nil
+            recording.submissionKey = key
+            try recording.update(db)
+            return key
+        }
+    }
+
+    func finishSubmission(recordingID: Int64, error: String?, at date: Date = Date()) throws {
+        try writer.write { db in
+            guard var recording = try Recording.fetchOne(db, key: recordingID) else { return }
+            recording.submissionStatus = error == nil ? .done : .failed
+            recording.submissionError = error
+            if error == nil { recording.submittedAt = date }
+            try recording.update(db)
+        }
+    }
+
+    func failPendingSubmissions(error: String) throws {
+        try writer.write { db in
+            for var recording in try Recording.filter(Column("submissionStatus") == "pending").fetchAll(db) {
+                recording.submissionStatus = .failed
+                recording.submissionError = error
+                try recording.update(db)
+            }
         }
     }
 

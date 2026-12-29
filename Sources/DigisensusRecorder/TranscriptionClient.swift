@@ -49,7 +49,6 @@ enum TranscriptionError: LocalizedError {
 }
 
 struct TranscriptionClient {
-    private static let lowestUploadBitrate = 24_000
     private static let digisensusChannelBitrate = 32_000
     private static let ownServerChannelBitrate = 12_000
 
@@ -191,7 +190,9 @@ struct TranscriptionClient {
         let boundary = "digisensus-recorder-\(UUID().uuidString)"
         let body = FileManager.default.temporaryDirectory.appendingPathComponent("\(boundary).multipart")
         defer { try? FileManager.default.removeItem(at: body) }
-        try Self.writeMultipart(to: body, boundary: boundary, fields: fields, file: copy ?? file)
+        let sent = copy ?? file
+        try Multipart.write(to: body, boundary: boundary, fields: fields.sorted { $0.key < $1.key }.map { ($0.key, $0.value) },
+                            fileField: "file", fileName: "audio.\(sent.pathExtension)", contentType: "application/octet-stream", file: sent)
 
         var request = URLRequest(url: url, timeoutInterval: 3600)
         request.httpMethod = "POST"
@@ -218,65 +219,12 @@ struct TranscriptionClient {
     }
 
     private func copyThatFits(_ file: URL) throws -> URL? {
-        guard settings.provider == .digisensus, Self.size(of: file) > largestUpload else { return nil }
-        guard let duration = OggOpusDecoder.duration(of: file), duration > 0 else {
-            throw TranscriptionError.tooLarge(limit: largestUpload)
-        }
-        var bitrate = max(Self.lowestUploadBitrate, Int(Double(largestUpload) * 8 / duration * 0.9))
-        while true {
-            let copy = try Self.copy(of: file, bitrate: bitrate)
-            let size = Self.size(of: copy)
-            if size <= largestUpload {
-                Log.write("uploading a \(bitrate / 1000) kbps copy of \(file.lastPathComponent), \(size) bytes")
-                return copy
-            }
-            try? FileManager.default.removeItem(at: copy)
-            guard bitrate > Self.lowestUploadBitrate else { throw TranscriptionError.tooLarge(limit: largestUpload) }
-            bitrate = max(Self.lowestUploadBitrate, Int(Double(bitrate) * Double(largestUpload) / Double(size) * 0.9))
-        }
-    }
-
-    private static func size(of file: URL) -> Int {
-        (try? FileManager.default.attributesOfItem(atPath: file.path)[.size] as? Int) ?? 0
-    }
-
-    private static func copy(of file: URL, bitrate: Int) throws -> URL {
-        let output = FileManager.default.temporaryDirectory
-            .appendingPathComponent("digisensus-recorder-upload-\(UUID().uuidString).\(RecordingFile.fileExtension)")
+        guard settings.provider == .digisensus else { return nil }
         do {
-            var encoder: OggOpusEncoder?
-            try OggOpusDecoder.decode(file) { samples, frames in
-                try Task.checkCancellation()
-                let current = try encoder ?? OggOpusEncoder(url: output, channels: samples.count / frames, bitrate: bitrate)
-                encoder = current
-                try current.append(samples)
-            }
-            guard let encoder else { throw OggOpusError.notOggOpus }
-            try encoder.finish()
-        } catch {
-            try? FileManager.default.removeItem(at: output)
-            throw error
+            return try UploadCopy.thatFits(largestUpload, of: file)
+        } catch let error as UploadCopy.TooLarge {
+            throw TranscriptionError.tooLarge(limit: error.limit)
         }
-        return output
-    }
-
-    private static func writeMultipart(to url: URL, boundary: String, fields: [String: String], file: URL) throws {
-        FileManager.default.createFile(atPath: url.path, contents: nil)
-        let output = try FileHandle(forWritingTo: url)
-        defer { try? output.close() }
-        for (name, value) in fields.sorted(by: { $0.key < $1.key }) {
-            try output.write(contentsOf: Data(
-                "--\(boundary)\r\nContent-Disposition: form-data; name=\"\(name)\"\r\n\r\n\(value)\r\n".utf8))
-        }
-        try output.write(contentsOf: Data(
-            ("--\(boundary)\r\nContent-Disposition: form-data; name=\"file\"; filename=\"audio.\(file.pathExtension)\"\r\n"
-                + "Content-Type: application/octet-stream\r\n\r\n").utf8))
-        let input = try FileHandle(forReadingFrom: file)
-        defer { try? input.close() }
-        while let chunk = try input.read(upToCount: 1 << 20), !chunk.isEmpty {
-            try output.write(contentsOf: chunk)
-        }
-        try output.write(contentsOf: Data("\r\n--\(boundary)--\r\n".utf8))
     }
 
     private static func language(in response: [String: Any]) -> String? {

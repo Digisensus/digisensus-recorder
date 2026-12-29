@@ -164,7 +164,11 @@ extension URL {
     }
 
     static func sendsKeyInTheClear(_ settings: some AIServiceSettings) -> Bool {
-        guard !settings.apiKey.isEmpty, let url = URL(string: settings.server.trimmingCharacters(in: .whitespacesAndNewlines)),
+        sendsInTheClear(settings.apiKey, to: settings.server)
+    }
+
+    static func sendsInTheClear(_ key: String, to server: String) -> Bool {
+        guard !key.isEmpty, let url = URL(string: server.trimmingCharacters(in: .whitespacesAndNewlines)),
               url.scheme?.lowercased() == "http", let host = url.host?.lowercased() else { return false }
         return !["localhost", "127.0.0.1", "::1"].contains(host)
     }

@@ -1,12 +1,13 @@
 import SwiftUI
 
 enum SettingsTab: Int, CaseIterable {
-    case general, ai, advanced, license
+    case general, ai, submission, advanced, license
 
     var title: LocalizedStringResource {
         switch self {
         case .general: return "General"
         case .ai: return "Transcription & AI"
+        case .submission: return "Submit Calls"
         case .advanced: return "Advanced"
         case .license: return "License"
         }

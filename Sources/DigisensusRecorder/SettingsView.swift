@@ -33,6 +33,7 @@ struct SettingsPage: View {
                 switch tab {
                 case .general: GeneralSettings(model: model, library: model.library, permissions: permissions)
                 case .ai: AISettings(library: model.library, account: model.library.account)
+                case .submission: SubmissionSettingsPane(library: model.library)
                 case .advanced: AdvancedSettings(agents: agents, updates: updates)
                 case .license: LicenseSettings()
                 }

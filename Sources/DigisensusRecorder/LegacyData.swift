@@ -12,6 +12,7 @@ enum LegacyData {
         "transcriptionProvider", "transcriptionPreset", "transcriptionServer", "transcriptionModel", "transcriptionLanguage",
         "summaryProvider", "summaryPreset", "summaryServer", "summaryModel", "serverAddressesAreAPIRoots",
         "agentAccess", "agentReadArchive", "agentControlRecording", TrialOffer.dismissedKey,
+        "submissionEndpoint", "submissionPayload", "submissionWholeJSON", "submissionJSONField", "submissionFileField", "submissionLargestMB",
     ]
 
     static func copyFromDirectDownloadIfNeeded() -> Bool {

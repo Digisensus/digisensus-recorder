@@ -182,6 +182,7 @@ struct CallDetail: View {
             }
             .font(.system(size: 13))
             .foregroundStyle(Palette.secondary)
+            SubmissionLine(library: library, recording: recording)
         }
     }
 

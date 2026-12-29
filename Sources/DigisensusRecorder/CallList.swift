@@ -405,6 +405,10 @@ struct RecordingMenu: View {
             library.summarize(recording)
         }
         .disabled(library.aiService == .off || recording.transcriptStatus != .done)
+        if library.submission.isOn {
+            Button(recording.submissionStatus == .done ? "Submit Again" : "Submit") { library.submit(recording) }
+                .disabled(!library.canSubmit(recording))
+        }
         Divider()
         Button("Copy Transcript") { library.copyTranscript(of: recording) }
             .disabled(recording.transcriptStatus != .done)

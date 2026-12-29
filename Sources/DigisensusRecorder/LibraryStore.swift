@@ -174,6 +174,14 @@ final class LibraryStore: ObservableObject {
     @Published private(set) var summaryErrors: [Int64: String] = [:]
     @Published private(set) var summaryConnectionStatus: String?
 
+    @Published var submission = SubmissionSettings.load() {
+        didSet {
+            submission.save(replacing: oldValue)
+            if !submission.isEnabled || submission.url != oldValue.url { stopSubmitting() }
+        }
+    }
+    private var submissionJobs: [Int64: Task<Void, Never>] = [:]
+
     @Published private(set) var lastTranscribedWithAccount: Int64?
 
     let account = DigisensusAccount()
@@ -212,6 +220,7 @@ final class LibraryStore: ObservableObject {
                 MainActor.assumeIsolated { self?.recordings = recordings }
             })
         syncFolder()
+        try? database.failPendingSubmissions(error: SubmissionError.interrupted.localizedDescription)
         resumeTranscriptions()
         NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { [weak self] _ in
             Task { @MainActor in
@@ -274,6 +283,9 @@ final class LibraryStore: ObservableObject {
         }
         do {
             try database.setFile(sizeBytes: Self.size(of: file), duration: duration, recordingID: id)
+            if submission.submitsNewCalls, let saved = try database.recording(id: id) {
+                submit(saved, retrying: true)
+            }
             if autoTranscribe, aiService != .off, transcribesNewCallsByItself, transcriptionSettings() != nil,
                let saved = try database.recording(id: id) {
                 transcribe(saved)
@@ -281,6 +293,60 @@ final class LibraryStore: ObservableObject {
         } catch {
             Log.write("could not index \(file.lastPathComponent): \(error)")
         }
+    }
+
+    private static let submissionRetryDelays: [Double] = [30, 120, 600]
+
+    func canSubmit(_ recording: Recording) -> Bool {
+        submission.isOn && recording.submissionStatus != .pending && processing[recording.rowID] == nil
+    }
+
+    func submit(_ recording: Recording, retrying: Bool = false) {
+        guard submission.isOn, let id = recording.id, submissionJobs[id] == nil, processing[id] == nil,
+              let key = try? database.startSubmission(recordingID: id) else { return }
+        var client = SubmissionClient(settings: submission)
+        let file = url(for: recording)
+        submissionJobs[id] = Task {
+            var delays = retrying ? Self.submissionRetryDelays : []
+            while true {
+                do {
+                    try await client.submit(recording, file: file, key: key)
+                    guard !Task.isCancelled else { return }
+                    finishSubmission(id, recording: recording, error: nil)
+                    return
+                } catch {
+                    guard !Task.isCancelled else { return }
+                    guard SubmissionError.mayPass(error), !delays.isEmpty else {
+                        finishSubmission(id, recording: recording, error: error)
+                        return
+                    }
+                    Log.write("submitting \(recording.fileName) failed, trying again: \(Log.describe(error))")
+                    guard (try? await Task.sleep(for: .seconds(delays.removeFirst()))) != nil else { return }
+                    guard submission.isOn, submission.submitsNewCalls else {
+                        finishSubmission(id, recording: recording, error: SubmissionError.interrupted)
+                        return
+                    }
+                    client = SubmissionClient(settings: submission)
+                }
+            }
+        }
+    }
+
+    private func stopSubmitting() {
+        guard !submissionJobs.isEmpty else { return }
+        for job in submissionJobs.values { job.cancel() }
+        submissionJobs = [:]
+        try? database.failPendingSubmissions(error: SubmissionError.interrupted.localizedDescription)
+    }
+
+    private func finishSubmission(_ id: Int64, recording: Recording, error: Error?) {
+        submissionJobs[id] = nil
+        do {
+            try database.finishSubmission(recordingID: id, error: error?.localizedDescription)
+        } catch {
+            Log.write("could not save the submission of \(recording.fileName): \(error)")
+        }
+        Log.write("submitting \(recording.fileName): " + (error.map { "failed, \(Log.describe($0))" } ?? "ok"))
     }
 
     func abandonProcessing(_ id: Int64) {
@@ -859,6 +925,8 @@ final class LibraryStore: ObservableObject {
         transcriptionJobs[id]?.cancel()
         transcriptionJobs[id] = nil
         transcribing.remove(id)
+        submissionJobs[id]?.cancel()
+        submissionJobs[id] = nil
         if let jobID = recording.transcriptJobID, let settings = transcriptionSettings(), settings.provider == .digisensus {
             let client = TranscriptionClient(settings: settings)
             Task { await client.cancel(jobID) }
